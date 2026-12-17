@@ -324,7 +324,7 @@
         }
       ],
       "show_in_hero": true,
-      "hero_order": 5,
+      "hero_order": 4,
       "hero_title": "Этот — со вторым светом",
       "hero_tab": "Второй свет",
       "hero_photo": "/img/photos/kd54-1.jpg",
@@ -488,7 +488,7 @@
         }
       ],
       "show_in_hero": true,
-      "hero_order": 6,
+      "hero_order": 5,
       "hero_title": "А это наш выставочный барнхаус",
       "hero_tab": "Выставочный дом",
       "hero_photo": "/img/photos/kd81-barn-exterior.jpg",
@@ -531,7 +531,7 @@
         }
       ],
       "show_in_hero": true,
-      "hero_order": 3,
+      "hero_order": 2,
       "hero_title": "Этот — в КП Дубровка",
       "hero_tab": "КП Дубровка",
       "hero_photo": "/img/photos/kd160-dubrovka-sunny.jpg",
@@ -618,7 +618,7 @@
         }
       ],
       "show_in_hero": true,
-      "hero_order": 2,
+      "hero_order": 1,
       "hero_title": "Такой же — в КП «Мечта»",
       "hero_tab": "КП «Мечта»",
       "hero_photo": "/img/photos/kd183-beloostrov-4.jpg",
@@ -670,7 +670,7 @@
         }
       ],
       "show_in_hero": true,
-      "hero_order": 4,
+      "hero_order": 3,
       "hero_title": "Этот — в Лужском районе",
       "hero_tab": "Лужский район",
       "hero_photo": "/img/photos/kd172-luga.jpg",
@@ -760,19 +760,7 @@
       "built_house": null
     }
   ],
-  "extra_hero": [
-    {
-      "id": "malinovka",
-      "img": "/img/photos/malinovka-1.jpg",
-      "title": "Этот дом мы построили: КП Малиновка",
-      "meta": "Каркасный дом",
-      "place": "КП Малиновка",
-      "href": "#built",
-      "cta": "Все построенные дома",
-      "hero_pos": "50% 50%",
-      "hero_pos_mobile": "50% 48%"
-    }
-  ],
+  "extra_hero": [],
   "gallery_extra": [
     {
       "title": "Каркасный дом",

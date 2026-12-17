@@ -130,10 +130,9 @@ burger.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', String(open))
 })
 
-/* ---------- Первый экран (динамически из store.json) ---------- */
-const defaultHeroPosById = Object.fromEntries((defaultStore.extra_hero || []).map((h) => [h.id, h]))
+/* ---------- Первый экран (динамически из проектов store.json) ---------- */
 const defaultHeroPosBySlug = Object.fromEntries((defaultStore.projects || []).map((p) => [p.slug, p]))
-const heroProjectSlides = items
+const HERO_SLIDES = items
   .filter((p) => p.show_in_hero)
   .sort((a, b) => (a.hero_order || 99) - (b.hero_order || 99))
   .map((p) => {
@@ -150,17 +149,6 @@ const heroProjectSlides = items
       cta: 'Смотреть проект',
     }
   })
-const HERO_SLIDES = [
-  ...(store.extra_hero || []).map((h) => {
-    const def = defaultHeroPosById[h.id]
-    return {
-      ...h,
-      pos: h.hero_pos || def?.hero_pos || '50% 50%',
-      posMobile: h.hero_pos_mobile || def?.hero_pos_mobile || h.hero_pos || def?.hero_pos || '50% 48%',
-    }
-  }),
-  ...heroProjectSlides,
-]
 if (!HERO_SLIDES.length && items[0]) {
   const p = items[0]
   HERO_SLIDES.push({
