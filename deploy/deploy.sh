@@ -26,6 +26,8 @@ du -h deploy/dist.tar.gz | cut -f1 | sed 's/^/архив: /'
 step "Заливаю"
 ssh "$HOST" "mkdir -p $REMOTE/data $REMOTE/uploads"
 scp -q deploy/docker-compose.yml deploy/nginx.conf deploy/api-server.mjs deploy/dist.tar.gz "$HOST:$REMOTE/"
+scp -q deploy/traefik-dachnikoff.yml "$HOST:/opt/traefik/dynamic/dachnikoff.yml"
+ssh "$HOST" "chmod 644 /opt/traefik/dynamic/dachnikoff.yml"
 if ! ssh "$HOST" "[ -f $REMOTE/data/store.json ]"; then
   scp -q src/data/store.json "$HOST:$REMOTE/data/store.json"
 fi

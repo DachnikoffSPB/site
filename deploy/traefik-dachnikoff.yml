@@ -1,0 +1,32 @@
+# Маршрут Traefik для dachnikoff.gommgo.ru (копируется в /opt/traefik/dynamic/dachnikoff.yml)
+http:
+  routers:
+    dachnikoff-http:
+      entryPoints: [web]
+      rule: Host(`dachnikoff.gommgo.ru`)
+      middlewares: [dachnikoff-https]
+      service: noop@internal
+    dachnikoff:
+      entryPoints: [websecure]
+      rule: Host(`dachnikoff.gommgo.ru`)
+      middlewares: [dachnikoff-hsts]
+      service: dachnikoff
+      tls:
+        certResolver: le
+        domains:
+          - main: dachnikoff.gommgo.ru
+
+  middlewares:
+    dachnikoff-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    dachnikoff-hsts:
+      headers:
+        stsSeconds: 31536000
+
+  services:
+    dachnikoff:
+      loadBalancer:
+        servers:
+          - url: http://dachnikoff-web:80

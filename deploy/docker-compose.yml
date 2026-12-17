@@ -1,4 +1,6 @@
-# Прототип v2 (сайт + админка + API сохранения): https://62.173.152.236:8445
+# Сайт Дачникофф (сайт + админка + API сохранения):
+#   https://dachnikoff.gommgo.ru (через Traefik по сети proxy → http://dachnikoff-web:80)
+#   https://62.173.152.236:8445  (прямой стендовый порт)
 name: dachnikoff-v2
 
 services:
@@ -27,3 +29,12 @@ services:
       - /etc/letsencrypt:/etc/letsencrypt:ro
     command: ["/bin/sh", "-c", "while :; do sleep 6h; nginx -s reload; done & exec nginx -g 'daemon off;'"]
     mem_limit: 48m
+    networks:
+      default: {}
+      proxy:
+        aliases: [dachnikoff-web]
+
+networks:
+  proxy:
+    name: proxy
+    external: true
