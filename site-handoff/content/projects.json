@@ -1,0 +1,318 @@
+[
+  {
+    "id": 1,
+    "code": "ДФФ КД-47",
+    "slug": "kd-47",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 47,
+    "size": "9,5 × 5 м",
+    "features": [
+      "терраса 3,5 × 1,5 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 950000,
+    "render": "assets/renders/kd47-9.5x5.jpg",
+    "sort_order": 16,
+    "show_on_home": false
+  },
+  {
+    "id": 2,
+    "code": "ДФФ КД-50",
+    "slug": "kd-50",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 50,
+    "size": "10 × 5 м",
+    "features": [
+      "терраса 5,3 × 1,5 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 980000,
+    "render": "assets/renders/kd50.jpg",
+    "sort_order": 15,
+    "show_on_home": false
+  },
+  {
+    "id": 3,
+    "code": "ДФФ КД-55",
+    "slug": "kd-55",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 55,
+    "size": "6 × 4 м",
+    "features": [
+      "терраса 3,5 × 2 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 990000,
+    "render": "assets/renders/kd55.jpg",
+    "sort_order": 14,
+    "show_on_home": false
+  },
+  {
+    "id": 4,
+    "code": "ДФФ КД-47",
+    "slug": "kd-47-6x6",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 47,
+    "size": "6 × 6 м",
+    "features": [
+      "терраса 6 × 2 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 999000,
+    "render": "assets/renders/kd47-6x6.jpg",
+    "sort_order": 16,
+    "show_on_home": false
+  },
+  {
+    "id": 5,
+    "code": "ДФФ КД-62",
+    "slug": "kd-62",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 62,
+    "size": "6 × 9 м",
+    "features": [
+      "терраса 2 × 4 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 1250000,
+    "render": "assets/renders/kd62.jpg",
+    "sort_order": 12,
+    "show_on_home": false
+  },
+  {
+    "id": 6,
+    "code": "ДФФ КД-64",
+    "slug": "kd-64",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 64,
+    "size": "8 × 8 м",
+    "features": [
+      "терраса 3,5 × 2 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 1290000,
+    "render": "assets/renders/kd64.jpg",
+    "sort_order": 7,
+    "show_on_home": false
+  },
+  {
+    "id": 7,
+    "code": "ДФФ КД-72",
+    "slug": "kd-72",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 72,
+    "size": "6 × 6 м",
+    "features": [],
+    "bedrooms": null,
+    "price_from_rub": 1490000,
+    "render": "assets/renders/kd72.jpg",
+    "sort_order": 13,
+    "show_on_home": false
+  },
+  {
+    "id": 8,
+    "code": "ДФФ КД-54",
+    "slug": "kd-54",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 54,
+    "size": "6 × 7 м",
+    "features": [
+      "второй свет",
+      "панорамные окна"
+    ],
+    "bedrooms": 2,
+    "price_from_rub": 1780000,
+    "render": "assets/renders/kd54.jpg",
+    "sort_order": 3,
+    "show_on_home": true
+  },
+  {
+    "id": 9,
+    "code": "ДФФ КД-81",
+    "slug": "kd-81",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 81,
+    "size": "7 × 7 м",
+    "features": [
+      "терраса 3,2 × 1,2 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 1990000,
+    "render": "assets/renders/kd81-7x7.jpg",
+    "sort_order": 6,
+    "show_on_home": false
+  },
+  {
+    "id": 10,
+    "code": "ДФФ КД-138",
+    "slug": "kd-138",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 138,
+    "size": "12 × 9 м",
+    "features": [
+      "терраса 12 × 2,5 м",
+      "кладовка"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 2438000,
+    "render": "assets/renders/kd138.jpg",
+    "sort_order": 9,
+    "show_on_home": false
+  },
+  {
+    "id": 11,
+    "code": "ДФФ КД-75",
+    "slug": "kd-75",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 75,
+    "size": "7,5 × 9 м",
+    "features": [
+      "терраса 4 × 2 м"
+    ],
+    "bedrooms": 3,
+    "price_from_rub": 2480000,
+    "render": "assets/renders/kd75.jpg",
+    "sort_order": 8,
+    "show_on_home": false
+  },
+  {
+    "id": 12,
+    "code": "ДФФ КД-81 барн",
+    "slug": "kd-81-barn",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 81,
+    "size": "6 × 9 м",
+    "features": [
+      "второй свет",
+      "терраса 6 × 1 м"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 2999000,
+    "render": "assets/renders/kd81-barn.jpg",
+    "sort_order": 5,
+    "show_on_home": false
+  },
+  {
+    "id": 13,
+    "code": "ДФФ КД-160",
+    "slug": "kd-160",
+    "type": "house",
+    "floors": 1,
+    "area_m2": 160,
+    "size": "14,65 × 9,35 м",
+    "features": [
+      "терраса 7 × 2,7 м",
+      "сауна"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 3333333,
+    "render": "assets/renders/kd160.jpg",
+    "sort_order": 2,
+    "show_on_home": true
+  },
+  {
+    "id": 14,
+    "code": "ДФФ КД-166",
+    "slug": "kd-166",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 166,
+    "size": "11 × 9 м",
+    "features": [
+      "терраса",
+      "котельная"
+    ],
+    "bedrooms": 4,
+    "price_from_rub": 3350000,
+    "render": "assets/renders/kd166.jpg",
+    "sort_order": 10,
+    "show_on_home": false
+  },
+  {
+    "id": 15,
+    "code": "ДФФ КД-183",
+    "slug": "kd-183",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 183,
+    "size": "10,2 × 10,5 м",
+    "features": [
+      "терраса",
+      "сауна",
+      "котельная"
+    ],
+    "bedrooms": 5,
+    "price_from_rub": 3500000,
+    "render": "assets/renders/kd183.jpg",
+    "sort_order": 1,
+    "show_on_home": true
+  },
+  {
+    "id": 16,
+    "code": "ДФФ КД-172",
+    "slug": "kd-172",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 172,
+    "size": "12 × 8 м",
+    "features": [
+      "второй свет",
+      "сауна",
+      "котельная"
+    ],
+    "bedrooms": 3,
+    "price_from_rub": 3550000,
+    "render": "assets/renders/kd172.jpg",
+    "sort_order": 4,
+    "show_on_home": false
+  },
+  {
+    "id": 17,
+    "code": "ДФФ КД-213",
+    "slug": "kd-213",
+    "type": "house",
+    "floors": 2,
+    "area_m2": 213,
+    "size": "10,3 × 9,3 м",
+    "features": [
+      "терраса",
+      "котельная"
+    ],
+    "bedrooms": 4,
+    "price_from_rub": 4150000,
+    "render": "assets/renders/kd213.jpg",
+    "sort_order": 11,
+    "show_on_home": false
+  },
+  {
+    "id": 18,
+    "code": "ДФФ КБ-36",
+    "slug": "kb-36",
+    "type": "banya",
+    "floors": 1,
+    "area_m2": 36,
+    "size": "6 × 6 м",
+    "features": [
+      "терраса",
+      "комната отдыха",
+      "санузел"
+    ],
+    "bedrooms": null,
+    "price_from_rub": 850000,
+    "render": "assets/renders/kb36-banya.jpg",
+    "sort_order": 17,
+    "show_on_home": false
+  }
+]

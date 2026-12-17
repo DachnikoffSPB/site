@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Админка — проекты и порядок</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1F1A}a:hover{color:#8E4A1E}
+img{display:block;max-width:100%}
+
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #F7F5F0; color: #1B1F1A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+<aside style="width: 260px; flex: none; background: #1F2620; color: #F3F0E9; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; gap: 8px; padding: 0 8px"><img src="../../assets/logo/dachnik-cream.svg" alt="" style="height: 40px; width: auto"><img src="../../assets/logo/wordmark-cream.svg" alt="Дачникофф" style="height: 24px; width: auto"></div>
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9A968B; padding: 0 8px">Управление сайтом</span>
+<nav aria-label="Разделы админки" style="display: flex; flex-direction: column; gap: 4px"><a href="AdminLeads.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg><span style="flex: 1">Заявки</span><span style="font-size: 12px; background: #F2B33D; color: #1B1F1A; border-radius: 999px; padding: 2px 8px; font-weight: 600">12</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #F3F0E9; background: rgba(243,240,233,.1); font-weight: 600" aria-current="page">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7 M6 10v10h12V10"/></svg><span style="flex: 1">Проекты</span><span style="font-size: 12px; color: #9A968B">18</span>
+</a><a href="AdminWorks.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z M4 15l5-5 4 4 3-3 4 4"/></svg><span style="flex: 1">Построенные дома</span><span style="font-size: 12px; color: #9A968B">11</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h4"/></svg><span style="flex: 1">Комплектации и цены</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l12 5V5L4 10z M16 9a3 3 0 0 1 0 6"/></svg><span style="flex: 1">Акции и баннер</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M5.6 18.4l2.1-2.1 M16.3 7.7l2.1-2.1"/></svg><span style="flex: 1">Настройки сайта</span>
+</a></nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 8px; font-size: 14px; color: #C9C4B6">
+<a href="HomeC.dc.html" style="color: #F3F0E9">Открыть сайт ↗</a>
+<span>Менеджер · [имя]</span>
+</div>
+</aside>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden"><div style="padding: 24px 32px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 1px solid #E2DDD0; background: #FBFAF6">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -0.03em">Проекты</h1><span style="font-size: 14px; color: #5B5F57">Перетащите строку или используйте стрелки — в таком порядке проекты стоят в каталоге («Рекомендуем») и на главной</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><a href="AdminProjectEdit.dc.html" style="background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A; min-height: 40px; padding: 0 16px; border-radius: 8px; display: inline-flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 500">Новый проект</a></div>
+</div>
+<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: 1; min-width: 0; overflow: auto; padding: 20px 24px 24px 32px">
+<div style="background: #FBFAF6; border: 1px solid #E2DDD0; border-radius: 10px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 20px 72px 28px 72px minmax(0, 1fr) 150px 130px; gap: 14px; padding: 12px 16px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5B5F57"><span></span><span>Порядок</span><span>№</span><span></span><span>Проект</span><span>Построен</span><span>Главная</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<div draggable="true" onDragStart="{{ r.dragStart }}" onDragOver="{{ r.dragOver }}" onDrop="{{ r.drop }}" style="{{ r.rowStyle }}">
+<span style="cursor: grab; display: flex; align-items: center; justify-content: center" title="Перетащите строку"><svg width="14" height="20" viewBox="0 0 14 20" fill="#5B5F57" aria-hidden="true"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+<span style="display: flex; gap: 4px">
+<button type="button" onClick="{{ r.up }}" disabled="{{ r.upOff }}" aria-label="Выше" style="{{ r.upStyle }}">↑</button>
+<button type="button" onClick="{{ r.down }}" disabled="{{ r.downOff }}" aria-label="Ниже" style="{{ r.downStyle }}">↓</button>
+</span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 500; color: #5B5F57; text-align: right">{{ r.n }}</span>
+<img src="{{ r.img }}" alt="" style="width: 72px; height: 48px; object-fit: cover; border-radius: 4px">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><a href="AdminProjectEdit.dc.html" style="font-weight: 600; text-decoration: none">ДФФ {{ r.code }} · {{ r.area }} м²</a><span style="color: #5B5F57; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.sub }}</span></span>
+<span><sc-if value="{{ r.built }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; min-height: 24px; align-items: center; padding: 0 10px; border-radius: 999px; background: #F2B33D; font-size: 12px; font-weight: 600">{{ r.place }}</span></sc-if></span>
+<button type="button" onClick="{{ r.toggle }}" aria-pressed="{{ r.homeOn }}" style="{{ r.homeStyle }}">{{ r.homeLabel }}</button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}">
+<div style="position: sticky; bottom: 0; margin-top: 12px; background: #1B1F1A; color: #F3F0E9; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-size: 14px">Порядок изменён. На сайте он поменяется после сохранения.</span>
+<span style="display: flex; gap: 8px"><button type="button" onClick="{{ reset }}" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(243,240,233,.4); background: transparent; color: #F3F0E9; font: inherit; font-size: 14px; cursor: pointer">Отменить</button><button type="button" onClick="{{ save }}" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: #F2B33D; color: #1B1F1A; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Сохранить порядок</button></span>
+</div>
+</sc-if>
+<sc-if value="{{ savedNote }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top: 12px; font-size: 14px; color: #2F6B3A; font-weight: 500">✓ Порядок сохранён — сайт уже показывает его</div></sc-if>
+</div>
+<aside aria-label="Предпросмотр" style="width: 360px; flex: none; border-left: 1px solid #E2DDD0; background: #FBFAF6; padding: 24px; display: flex; flex-direction: column; gap: 18px; overflow: auto">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5B5F57">Главная · «Проекты, которые уже стоят»</span><span style="font-size: 13px; color: #5B5F57">Выбрано {{ homeCount }} из 5 · порядок как в списке</span></div>
+<sc-if value="{{ limit }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; background: #F6E3DC; color: #8A2E12; border-radius: 8px; padding: 8px 10px">На главной помещается 5 проектов — сначала уберите один.</span></sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ homeList }}" as="h" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 22px 1fr 1fr; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px solid #E2DDD0">
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 16px; font-weight: 600">{{ h.k }}</span>
+<img src="{{ h.img }}" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px">
+<sc-if value="{{ h.built }}" hint-placeholder-val="{{ true }}"><img src="{{ h.builtImg }}" alt="" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px"></sc-if>
+<span></span><span style="grid-column: span 2; font-size: 12px; color: #3E423C">ДФФ {{ h.code }} · {{ h.area }} м²</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #E2DDD0; padding-top: 16px">
+<span style="font-size: 13px; color: #5B5F57">Каталог · первые 6 при сортировке «Рекомендуем»</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ catTop }}" as="c" hint-placeholder-count="6"><img src="{{ c.img }}" alt="ДФФ {{ c.code }}" title="ДФФ {{ c.code }}" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px"></sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5B5F57">Проект без построенного дома на главной показывается только рендером — лучше ставить туда проекты со стройкой.</p>
+</aside>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ITEMS = [{"id": 0, "code": "КД-47", "area": 47, "sub": "1 этаж · 9,5 × 5 м · от 950 000 ₽", "img": "../../assets/renders/kd47-9.5x5.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 1, "code": "КД-50", "area": 50, "sub": "1 этаж · 10 × 5 м · от 980 000 ₽", "img": "../../assets/renders/kd50.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 2, "code": "КД-55", "area": 55, "sub": "2 этажа · 6 × 4 м · от 990 000 ₽", "img": "../../assets/renders/kd55.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 3, "code": "КД-47", "area": 47, "sub": "1 этаж · 6 × 6 м · от 999 000 ₽", "img": "../../assets/renders/kd47-6x6.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 4, "code": "КД-62", "area": 62, "sub": "1 этаж · 6 × 9 м · от 1 250 000 ₽", "img": "../../assets/renders/kd62.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 5, "code": "КД-64", "area": 64, "sub": "1 этаж · 8 × 8 м · от 1 290 000 ₽", "img": "../../assets/renders/kd64.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 6, "code": "КД-72", "area": 72, "sub": "2 этажа · 6 × 6 м · от 1 490 000 ₽", "img": "../../assets/renders/kd72.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 7, "code": "КД-54", "area": 54, "sub": "1 этаж · 6 × 7 м · от 1 780 000 ₽", "img": "../../assets/renders/kd54.jpg", "built": true, "place": "реализация", "builtImg": "../../assets/photos/kd54-1.jpg"}, {"id": 8, "code": "КД-81", "area": 81, "sub": "2 этажа · 7 × 7 м · от 1 990 000 ₽", "img": "../../assets/renders/kd81-7x7.jpg", "built": true, "place": "реализация", "builtImg": "../../assets/photos/kd81-7x7.jpg"}, {"id": 9, "code": "КД-138", "area": 138, "sub": "1 этаж · 12 × 9 м · от 2 438 000 ₽", "img": "../../assets/renders/kd138.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 10, "code": "КД-75", "area": 75, "sub": "1 этаж · 7,5 × 9 м · от 2 480 000 ₽", "img": "../../assets/renders/kd75.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 11, "code": "КД-81 барн", "area": 81, "sub": "2 этажа · 6 × 9 м · от 2 999 000 ₽", "img": "../../assets/renders/kd81-barn.jpg", "built": true, "place": "выставочный дом", "builtImg": "../../assets/photos/barnhouse-showhouse-interior.jpg"}, {"id": 12, "code": "КД-160", "area": 160, "sub": "1 этаж · 14,65 × 9,35 м · от 3 333 333 ₽", "img": "../../assets/renders/kd160.jpg", "built": true, "place": "КП Дубровка", "builtImg": "../../assets/photos/kd160-dubrovka.jpg"}, {"id": 13, "code": "КД-166", "area": 166, "sub": "2 этажа · 11 × 9 м · от 3 350 000 ₽", "img": "../../assets/renders/kd166.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 14, "code": "КД-183", "area": 183, "sub": "2 этажа · 10,2 × 10,5 м · от 3 500 000 ₽", "img": "../../assets/renders/kd183.jpg", "built": true, "place": "Белоостров", "builtImg": "../../assets/photos/kd183-beloostrov-1.jpg"}, {"id": 15, "code": "КД-172", "area": 172, "sub": "2 этажа · 12 × 8 м · от 3 550 000 ₽", "img": "../../assets/renders/kd172.jpg", "built": true, "place": "Лужский р-н", "builtImg": "../../assets/photos/kd172-luga.jpg"}, {"id": 16, "code": "КД-213", "area": 213, "sub": "2 этажа · 10,3 × 9,3 м · от 4 150 000 ₽", "img": "../../assets/renders/kd213.jpg", "built": false, "place": "", "builtImg": ""}, {"id": 17, "code": "КБ-36", "area": 36, "sub": "Баня · 6 × 6 м · от 850 000 ₽", "img": "../../assets/renders/kb36-banya.jpg", "built": false, "place": "", "builtImg": ""}];
+    const DEFAULT = [14, 12, 7, 15, 11, 8, 5, 10, 9, 13, 16, 4, 6, 2, 1, 0, 3, 17];
+    const HOME0 = [14, 12, 7];
+
+    const order = this.state.order || DEFAULT;
+    const move = (a, b) => {
+      if (a == null || b < 0 || b >= order.length || a === b) return;
+      const o = order.slice(); const [x] = o.splice(a, 1); o.splice(b, 0, x);
+      this.setState({ order: o, flash: x, saved: false });
+    };
+    const handle = (i) => ({
+      up: () => move(i, i - 1), down: () => move(i, i + 1), upOff: i === 0, downOff: i === order.length - 1,
+      dragStart: (e) => { this.dragFrom = i; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); } catch (err) {} },
+      dragOver: (e) => { e.preventDefault(); },
+      drop: (e) => { e.preventDefault(); move(this.dragFrom, i); this.dragFrom = null; }
+    });
+    const arrow = (off) => 'width: 32px; height: 32px; border-radius: 6px; border: 1px solid #BDB6A6; background: #FBFAF6; color: #1B1F1A; font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: ' + (off ? 0.35 : 1);
+
+    const home = this.state.home || HOME0;
+    const toggleHome = (id) => {
+      const on = home.indexOf(id) >= 0;
+      if (!on && home.length >= 5) { this.setState({ limit: true }); return; }
+      this.setState({ home: on ? home.filter((x) => x !== id) : home.concat([id]), limit: false, saved: false });
+    };
+    const rows = order.map((id, i) => {
+      const it = ITEMS[id]; const h = handle(i); const on = home.indexOf(id) >= 0;
+      return Object.assign({}, it, h, {
+        n: i + 1, upStyle: arrow(h.upOff), downStyle: arrow(h.downOff),
+        homeOn: on, homeLabel: on ? 'На главной' : 'Не на главной', toggle: () => toggleHome(id),
+        homeStyle: 'min-height: 32px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; ' + (on ? 'background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A' : 'background: transparent; color: #5B5F57; border: 1px dashed #BDB6A6'),
+        rowStyle: 'display: grid; grid-template-columns: 20px 72px 28px 72px minmax(0, 1fr) 150px 130px; gap: 14px; align-items: center; padding: 10px 16px; border-top: 1px solid #E2DDD0; font-size: 14px; background: ' + (this.state.flash === id ? '#F2EAD3' : '#FBFAF6')
+      });
+    });
+    const homeList = order.filter((id) => home.indexOf(id) >= 0).map((id, k) => Object.assign({}, ITEMS[id], { k: k + 1 }));
+    const dirty = !!(this.state.order || this.state.home) && !this.state.saved;
+    return {
+      rows, homeList, homeCount: homeList.length, limit: !!this.state.limit,
+      catTop: order.slice(0, 6).map((id) => ITEMS[id]),
+      dirty, savedNote: !!this.state.saved,
+      save: () => this.setState({ saved: true }),
+      reset: () => this.setState({ order: null, home: null, saved: false, flash: null, limit: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

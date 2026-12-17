@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мобильная — загрузка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1F1A}a:hover{color:#8E4A1E}
+img{display:block;max-width:100%}
+.ldr{transition:opacity .38s ease, transform .38s ease}.ldr.out{opacity:0;transform:translateY(-12px);pointer-events:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px">
+<div class="ldr {{ ldrClass }}" role="status" aria-live="polite" aria-label="Загрузка сайта: {{ pct }}%" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: clamp(20px, 3vw, 40px) clamp(20px, 3.4vw, 48px); background: #F3F0E9; color: #1B1F1A; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: #5B5F57"><span>Каркасные дома под ключ</span><span>Санкт-Петербург и Ленобласть · с 2007</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="position: relative; width: min(560px, 80vw)">
+<img data-critical="1" src="../../assets/logo/dachnik-ink.svg" alt="Дачник на шезлонге прорисовывается линией" style="{{ inkStyle }}">
+<img data-critical="1" src="../../assets/logo/dachnik-color.svg" alt="" style="{{ colorStyle }}">
+</div>
+<div style="width: min(520px, 74vw)"><img data-critical="1" src="../../assets/logo/wordmark-ink.svg" alt="Дачникофф" style="{{ wordStyle }}"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; align-items: flex-start; gap: 6px; font-family: 'Inter Tight', sans-serif; font-weight: 500; letter-spacing: -0.05em; line-height: 0.8">
+<span style="font-size: clamp(64px, 8vw, 120px); font-variant-numeric: tabular-nums">{{ pct }}</span><span style="font-size: clamp(18px, 2vw, 30px); color: #8E4A1E; letter-spacing: 0">%</span>
+</div>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; letter-spacing: -0.02em">{{ label }}</span>
+</div>
+<div style="height: 2px; background: #D9D4C7; position: relative"><div style="{{ barStyle }}"></div></div>
+</div>
+</div>
+<sc-if value="{{ canReplay }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ replay }}" style="position: absolute; left: 16px; right: 16px; top: 64px; min-height: 44px; border-radius: 999px; border: 1px solid #1B1F1A; background: #F3F0E9; font: inherit; font-size: 15px; font-weight: 500">Запустить ещё раз</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0, phase: 'load' };
+    this.replay = () => this.start();
+  }
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { this.stop(); }
+  stop() { cancelAnimationFrame(this.raf); clearTimeout(this.t1); clearTimeout(this.t2); }
+  start() {
+    this.stop();
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const MIN = reduce ? 150 : 1100;   // never faster than this, so the drawing reads
+    const MAX = 4000;                  // never slower than this, even on a bad connection
+    const t0 = performance.now();
+    let fontsOk = !(document.fonts && document.fonts.ready);
+    if (!fontsOk) document.fonts.ready.then(() => { fontsOk = true; });
+    this.cur = 0;
+    this.setState({ p: 0, phase: 'load' });
+    const tick = () => {
+      const t = performance.now() - t0;
+      const crit = Array.from(document.querySelectorAll('img[data-critical]'));
+      const ready = crit.filter((i) => i.complete).length;
+      const real = (crit.length ? ready / crit.length : 1) * (fontsOk ? 1 : 0.92);
+      const x = Math.min(1, t / MIN);
+      const timeP = 1 - (1 - x) * (1 - x);
+      let p = Math.min(timeP, real);
+      if (t >= MAX) p = 1;
+      p = Math.max(this.cur, p);
+      this.cur = p;
+      this.setState({ p });
+      if (p >= 1) { this.finish(reduce); return; }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  finish(reduce) {
+    this.setState({ phase: 'color' });
+    this.t1 = setTimeout(() => {
+      if (false) {
+        this.setState({ phase: 'out' });
+        this.t2 = setTimeout(() => this.setState({ phase: 'done' }), 380);
+      } else {
+        this.setState({ phase: 'hold' });
+      }
+    }, reduce ? 0 : 560);
+  }
+  loaderVals() {
+    const { p, phase } = this.state;
+    const c = (v) => Math.max(0, Math.min(1, v));
+    const ink = c(p / 0.7), word = c((p - 0.35) / 0.65);
+    const colored = phase !== 'load';
+    return {
+      pct: Math.round(p * 100),
+      inkStyle: 'display: block; width: 100%; clip-path: inset(0 ' + (100 - ink * 100).toFixed(2) + '% 0 0)',
+      wordStyle: 'display: block; width: 100%; clip-path: inset(0 ' + (100 - word * 100).toFixed(2) + '% 0 0)',
+      colorStyle: 'position: absolute; inset: 0; display: block; width: 100%; transition: clip-path .5s cubic-bezier(.6,0,.3,1); clip-path: ' + (colored ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)'),
+      barStyle: 'position: absolute; left: 0; top: 0; bottom: 0; background: #1B1F1A; width: ' + (p * 100).toFixed(1) + '%',
+      label: colored ? 'Можно отдыхать' : (p < 0.55 ? 'Чертим проект' : 'Ставим каркас'),
+      overlayOut: phase === 'out',
+      showLoader: phase !== 'done',
+      replay: this.replay,
+      canReplay: phase === 'hold'
+    };
+  }
+
+  renderVals() {
+    const L = this.loaderVals();
+    return Object.assign({}, L, { ldrClass: L.overlayOut ? 'out' : '' });
+  }
+}
+</script>
+</body>
+</html>

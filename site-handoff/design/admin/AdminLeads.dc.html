@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Админка — заявки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1F1A}a:hover{color:#8E4A1E}
+img{display:block;max-width:100%}
+
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #F7F5F0; color: #1B1F1A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+<aside style="width: 260px; flex: none; background: #1F2620; color: #F3F0E9; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; gap: 8px; padding: 0 8px"><img src="../../assets/logo/dachnik-cream.svg" alt="" style="height: 40px; width: auto"><img src="../../assets/logo/wordmark-cream.svg" alt="Дачникофф" style="height: 24px; width: auto"></div>
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9A968B; padding: 0 8px">Управление сайтом</span>
+<nav aria-label="Разделы админки" style="display: flex; flex-direction: column; gap: 4px"><a href="AdminLeads.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #F3F0E9; background: rgba(243,240,233,.1); font-weight: 600" aria-current="page">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg><span style="flex: 1">Заявки</span><span style="font-size: 12px; background: #F2B33D; color: #1B1F1A; border-radius: 999px; padding: 2px 8px; font-weight: 600">12</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7 M6 10v10h12V10"/></svg><span style="flex: 1">Проекты</span><span style="font-size: 12px; color: #9A968B">18</span>
+</a><a href="AdminWorks.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z M4 15l5-5 4 4 3-3 4 4"/></svg><span style="flex: 1">Построенные дома</span><span style="font-size: 12px; color: #9A968B">11</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h4"/></svg><span style="flex: 1">Комплектации и цены</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l12 5V5L4 10z M16 9a3 3 0 0 1 0 6"/></svg><span style="flex: 1">Акции и баннер</span>
+</a><a href="AdminProjects.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-size: 15px; color: #C9C4B6; ">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M5.6 18.4l2.1-2.1 M16.3 7.7l2.1-2.1"/></svg><span style="flex: 1">Настройки сайта</span>
+</a></nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 8px; font-size: 14px; color: #C9C4B6">
+<a href="HomeC.dc.html" style="color: #F3F0E9">Открыть сайт ↗</a>
+<span>Менеджер · [имя]</span>
+</div>
+</aside>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden"><div style="padding: 24px 32px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 1px solid #E2DDD0; background: #FBFAF6">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -0.03em">Заявки</h1><span style="font-size: 14px; color: #5B5F57">Демо-данные · новые заявки приходят с форм сайта и дублируются в Telegram</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><button type="button" style="background: #FBFAF6; color: #1B1F1A; border: 1px solid #BDB6A6; min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Экспорт в Excel</button><button type="button" style="background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A; min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Добавить заявку</button></div>
+</div>
+<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px 24px 24px 32px; gap: 16px; overflow: auto">
+<div role="group" aria-label="Статус" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for></div>
+<div style="background: #FBFAF6; border: 1px solid #E2DDD0; border-radius: 10px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 150px; gap: 16px; padding: 12px 20px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5B5F57"><span>Клиент</span><span>Проект</span><span>Откуда</span><span>Когда</span><span>Статус</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<button type="button" onClick="{{ r.pick }}" style="{{ r.rowStyle }}">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ r.name }}</span><span style="color: #5B5F57; font-size: 13px">{{ r.phone }}</span></span>
+<span>{{ r.project }}</span><span style="color: #3E423C">{{ r.src }}</span><span style="color: #3E423C">{{ r.when }}</span>
+<span><span style="{{ r.badge }}">{{ r.statusText }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<aside aria-label="Карточка заявки" style="width: 380px; flex: none; border-left: 1px solid #E2DDD0; background: #FBFAF6; padding: 24px; display: flex; flex-direction: column; gap: 18px; overflow: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #5B5F57">{{ cur.when }}</span><span style="{{ cur.badge }}">{{ cur.statusText }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 500; letter-spacing: -0.02em">{{ cur.name }}</span><span style="font-size: 16px">{{ cur.phone }}</span></div>
+<div style="display: flex; gap: 8px"><button type="button" style="background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A; min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Позвонить</button><button type="button" style="background: #FBFAF6; color: #1B1F1A; border: 1px solid #BDB6A6; min-height: 40px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Написать в Telegram</button></div>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 12px; font-size: 14px">
+<dt style="color: #5B5F57">Проект</dt><dd style="margin: 0; font-weight: 500">{{ cur.project }}</dd>
+<dt style="color: #5B5F57">Комплектация</dt><dd style="margin: 0">{{ cur.pack }}</dd>
+<dt style="color: #5B5F57">Источник</dt><dd style="margin: 0">{{ cur.src }}</dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5B5F57">Комментарий клиента</span><p style="margin: 0; font-size: 15px; line-height: 1.5; background: #F7F5F0; border-radius: 8px; padding: 12px 14px">{{ cur.comment }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #5B5F57">Сменить статус</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ statuses }}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5B5F57">Заметка менеджера<textarea rows="3" placeholder="Например: перезвонить в четверг" style="border: 1px solid #BDB6A6; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px; background: #FBFAF6; color: #1B1F1A; resize: vertical"></textarea></label>
+</aside>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = [{"id": 1, "name": "Анна", "phone": "+7 (921) ···-··-41", "project": "ДФФ КД-183", "pack": "Тёплый контур", "src": "Страница проекта", "when": "Сегодня, 10:42", "status": "new", "comment": "Участок в Ленобласти, хотим к осени. Можно посмотреть дом в Белоострове?"}, {"id": 2, "name": "Сергей", "phone": "+7 (911) ···-··-08", "project": "КБ-36", "pack": "Под ключ", "src": "Каталог", "when": "Сегодня, 09:15", "status": "new", "comment": "Баня на участке СНТ, нужен свайный фундамент."}, {"id": 3, "name": "Ольга", "phone": "+7 (950) ···-··-77", "project": "Индивидуальный", "pack": "—", "src": "Форма «Не нашли дом»", "when": "Вчера, 18:03", "status": "work", "comment": "Дом ~120 м² с мансардой, есть свой эскиз."}, {"id": 4, "name": "Дмитрий", "phone": "+7 (931) ···-··-12", "project": "ДФФ КД-54", "pack": "Дачный под ключ", "src": "Главная", "when": "Вчера, 14:30", "status": "estimate", "comment": "Смета отправлена на почту, ждём ответа."}, {"id": 5, "name": "Мария", "phone": "+7 (921) ···-··-90", "project": "ДФФ КД-160", "pack": "Тёплый контур", "src": "Построенные дома", "when": "28 ноября", "status": "contract", "comment": "Договор подписан, выезд на участок назначен."}, {"id": 6, "name": "Павел", "phone": "+7 (904) ···-··-33", "project": "ДФФ КД-72", "pack": "Внешний контур", "src": "Каталог", "when": "27 ноября", "status": "lost", "comment": "Выбрал другой материал."}];
+    const ST = { new: ['Новая', '#F2B33D', '#1B1F1A'], work: ['В работе', '#2F5D8A', '#FFFFFF'], estimate: ['Смета отправлена', '#E6E0D2', '#1B1F1A'], contract: ['Договор', '#1F2620', '#F3F0E9'], lost: ['Отказ', 'transparent', '#5B5F57'] };
+    const over = this.state.over || {};
+    L.forEach((l) => { if (over[l.id]) l.status = over[l.id]; });
+    const f = this.state.f || 'all';
+    const sel = this.state.sel || 1;
+    const tabs = [['all', 'Все'], ['new', 'Новые'], ['work', 'В работе'], ['estimate', 'Смета'], ['contract', 'Договор'], ['lost', 'Отказ']];
+    const badge = (s) => 'display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: ' + ST[s][1] + '; color: ' + ST[s][2] + (s === 'lost' ? '; border: 1px solid #BDB6A6' : '');
+    const rows = L.filter((l) => f === 'all' || l.status === f).map((l) => Object.assign({}, l, {
+      statusText: ST[l.status][0], badge: badge(l.status),
+      pick: () => this.setState({ sel: l.id }),
+      rowStyle: 'display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 150px; gap: 16px; align-items: center; width: 100%; text-align: left; padding: 14px 20px; border: 0; border-top: 1px solid #E2DDD0; font: inherit; font-size: 14px; color: #1B1F1A; cursor: pointer; background: ' + (l.id === sel ? '#F2EAD3' : 'transparent')
+    }));
+    const cur = L.find((l) => l.id === sel) || L[0];
+    const count = (k) => k === 'all' ? L.length : L.filter((l) => l.status === k).length;
+    return {
+      tabs: tabs.map(([k, t]) => ({ label: t + ' · ' + count(k), pick: () => this.setState({ f: k }), style: 'min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ' + (k === f ? 'background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A' : 'background: transparent; color: #1B1F1A; border: 1px solid #BDB6A6') })),
+      rows, cur: Object.assign({}, cur, { statusText: ST[cur.status][0], badge: badge(cur.status) }),
+      statuses: Object.keys(ST).map((k) => ({ label: ST[k][0], pick: () => this.setState({ over: Object.assign({}, over, { [cur.id]: k }) }), style: 'min-height: 36px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; ' + (k === cur.status ? 'background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A' : 'background: #FBFAF6; color: #1B1F1A; border: 1px solid #BDB6A6') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

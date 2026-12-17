@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дачникофф — проекты</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1F1A}a:hover{color:#8E4A1E}
+img{display:block;max-width:100%}
+
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1F1A; background: #F3F0E9; min-height: 100vh">
+<div style="background: #1B1F1A; color: #EDE9DF; font-size: 14px; padding: 10px 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center"><span style="color: #F2B33D; font-weight: 600">Акция</span><span>Водосточная система в подарок к каждому дому</span></div>
+<header style="background: #F3F0E9">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="HomeC.dc.html" aria-label="Дачникофф — на главную" style="display: flex; align-items: flex-end; gap: 10px; text-decoration: none">
+<img src="../../assets/logo/dachnik-ink.svg" alt="" style="height: 50px; width: auto"><img src="../../assets/logo/wordmark-ink.svg" alt="Дачникофф" style="height: 32px; width: auto; margin-bottom: 2px">
+</a>
+<nav aria-label="Основное меню" style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px"><a href="Catalog.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid #1B1F1A; font-weight: 600" aria-current="page">Проекты</a><a href="Works.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid transparent">Построенные дома</a><a href="Packages.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid transparent">Комплектации</a><a href="Contacts.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid transparent">О компании</a></nav>
+<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<a href="tel:+78129781010" style="font-weight: 600; text-decoration: none; font-size: 15px">+7 (812) 978-10-10</a>
+<a href="Contacts.dc.html#form" style="background: #1B1F1A; color: #F3F0E9; padding: 0 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500">Рассчитать дом</a>
+</div>
+</div>
+</header>
+<section style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 8px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Хлебные крошки" style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #5B5F57"><a href="HomeC.dc.html" style="color: #5B5F57; text-decoration: none">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Проекты</span></nav>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px"><p style="margin: 0; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #8E4A1E; font-weight: 600">Проекты</p><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 84px); line-height: 0.96; letter-spacing: -0.045em">18 проектов каркасных домов</h1></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3E423C; max-width: 440px">От компактной бани 36 м² до дома для большой семьи на 213 м². Любой проект меняем под ваш участок.</p>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 96px">
+<div style="position: sticky; top: 0; z-index: 5; background: #F3F0E9; padding: 16px 0; border-bottom: 1px solid #CFC9BA; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div role="group" aria-label="Фильтр" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="7"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 15px">
+<span style="color: #5B5F57">Найдено: <strong style="color: #1B1F1A">{{ count }}</strong></span>
+<div role="group" aria-label="Сортировка" style="display: flex; gap: 4px; background: #E6E0D2; border-radius: 999px; padding: 4px">
+<sc-for list="{{ sorts }}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button></sc-for>
+</div>
+</div>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 44px 28px">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="9">
+<a href="Project.dc.html" style="text-decoration: none; color: #1B1F1A; display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #D9D4C7">
+<img src="{{ p.img }}" alt="Визуализация проекта {{ p.code }}" style="width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ p.built }}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; left: 12px; top: 12px; background: #F2B33D; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Построен · {{ p.place }}</span>
+<img src="{{ p.builtImg }}" alt="" style="position: absolute; right: 12px; bottom: 12px; width: 112px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; border: 3px solid #F3F0E9; box-shadow: 0 8px 20px rgba(27,31,26,.25)">
+</sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -0.03em">{{ p.area }} м²</span>
+<span style="font-size: 14px; color: #5B5F57">ДФФ {{ p.code }}</span>
+</div>
+<span style="font-size: 15px; color: #3E423C; line-height: 1.45">{{ p.specs }}</span>
+<div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #CFC9BA; padding-top: 14px">
+<span style="font-weight: 600; font-size: 17px">от {{ p.priceText }} ₽</span><span style="font-size: 15px; font-weight: 500; text-decoration: underline">Смотреть проект →</span>
+</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="font-size: 18px; color: #3E423C; padding: 48px 0">Под такие условия проектов нет — <a href="Contacts.dc.html#form">закажите индивидуальный</a>.</p></sc-if>
+<div style="margin-top: 72px; background: #E6E0D2; border-radius: 8px; padding: 40px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<img src="../../assets/logo/dachnik-ink.svg" alt="" style="width: 200px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 34px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05">Не нашли свой дом?</span><span style="font-size: 17px; color: #3E423C">Сделаем индивидуальный проект: архитектурный и конструктивный разделы.</span></div>
+<a href="Contacts.dc.html#form" style="background: #1B1F1A; color: #F3F0E9; padding: 15px 26px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 16px; display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box">Заказать проект</a>
+</div>
+</section>
+<footer style="background: #1F2620; color: #EDE9DF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: flex-end; gap: 14px"><img src="../../assets/logo/dachnik-cream.svg" alt="" style="height: 80px; width: auto"><img src="../../assets/logo/wordmark-cream.svg" alt="Дачникофф" style="height: 44px; width: auto"></div>
+<nav aria-label="Меню в подвале" style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 15px"><a href="HomeC.dc.html" style="color: #EDE9DF; text-decoration: none">Главная</a><a href="Catalog.dc.html" style="color: #EDE9DF; text-decoration: none">Проекты</a><a href="Works.dc.html" style="color: #EDE9DF; text-decoration: none">Построенные дома</a><a href="Packages.dc.html" style="color: #EDE9DF; text-decoration: none">Комплектации</a><a href="Contacts.dc.html" style="color: #EDE9DF; text-decoration: none">О компании</a></nav>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #C9C4B6; border-top: 1px solid rgba(237,233,223,.18); padding-top: 24px">
+<span><a href="tel:+78129781010" style="color: #EDE9DF; font-weight: 600; text-decoration: none">+7 (812) 978-10-10</a> · ежедневно 9:00–19:00</span>
+<a href="https://vk.com/dachnikoffnet" style="color: #EDE9DF">ВКонтакте</a>
+<span>Информация на сайте не является публичной офертой · © 2011–2026</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = [{"code": "КД-47", "area": 47, "floors": 1, "specs": "1 этаж · 9,5 × 5 м · терраса 3,5 × 1,5 м", "price": 950000, "priceText": "950 000", "img": "../../assets/renders/kd47-9.5x5.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 15}, {"code": "КД-50", "area": 50, "floors": 1, "specs": "1 этаж · 10 × 5 м · терраса 5,3 × 1,5 м", "price": 980000, "priceText": "980 000", "img": "../../assets/renders/kd50.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 14}, {"code": "КД-55", "area": 55, "floors": 2, "specs": "2 этажа · 6 × 4 м · терраса 3,5 × 2 м", "price": 990000, "priceText": "990 000", "img": "../../assets/renders/kd55.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 13}, {"code": "КД-47", "area": 47, "floors": 1, "specs": "1 этаж · 6 × 6 м · терраса 6 × 2 м", "price": 999000, "priceText": "999 000", "img": "../../assets/renders/kd47-6x6.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 15.5}, {"code": "КД-62", "area": 62, "floors": 1, "specs": "1 этаж · 6 × 9 м · терраса 2 × 4 м", "price": 1250000, "priceText": "1 250 000", "img": "../../assets/renders/kd62.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 11}, {"code": "КД-64", "area": 64, "floors": 1, "specs": "1 этаж · 8 × 8 м · терраса 3,5 × 2 м", "price": 1290000, "priceText": "1 290 000", "img": "../../assets/renders/kd64.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 6}, {"code": "КД-72", "area": 72, "floors": 2, "specs": "2 этажа · 6 × 6 м", "price": 1490000, "priceText": "1 490 000", "img": "../../assets/renders/kd72.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 12}, {"code": "КД-54", "area": 54, "floors": 1, "specs": "1 этаж · 6 × 7 м · 2 спальни · второй свет · панорамные окна", "price": 1780000, "priceText": "1 780 000", "img": "../../assets/renders/kd54.jpg", "builtImg": "../../assets/photos/kd54-1.jpg", "built": true, "place": "реализация", "bath": false, "ord": 2}, {"code": "КД-81", "area": 81, "floors": 2, "specs": "2 этажа · 7 × 7 м · терраса 3,2 × 1,2 м", "price": 1990000, "priceText": "1 990 000", "img": "../../assets/renders/kd81-7x7.jpg", "builtImg": "../../assets/photos/kd81-7x7.jpg", "built": true, "place": "реализация", "bath": false, "ord": 5}, {"code": "КД-138", "area": 138, "floors": 1, "specs": "1 этаж · 12 × 9 м · терраса 12 × 2,5 м · кладовка", "price": 2438000, "priceText": "2 438 000", "img": "../../assets/renders/kd138.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 8}, {"code": "КД-75", "area": 75, "floors": 1, "specs": "1 этаж · 7,5 × 9 м · 3 спальни · терраса 4 × 2 м", "price": 2480000, "priceText": "2 480 000", "img": "../../assets/renders/kd75.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 7}, {"code": "КД-81 барн", "area": 81, "floors": 2, "specs": "2 этажа · 6 × 9 м · второй свет · терраса 6 × 1 м", "price": 2999000, "priceText": "2 999 000", "img": "../../assets/renders/kd81-barn.jpg", "builtImg": "../../assets/photos/barnhouse-showhouse-interior.jpg", "built": true, "place": "выставочный дом", "bath": false, "ord": 4}, {"code": "КД-160", "area": 160, "floors": 1, "specs": "1 этаж · 14,65 × 9,35 м · терраса 7 × 2,7 м · сауна", "price": 3333333, "priceText": "3 333 333", "img": "../../assets/renders/kd160.jpg", "builtImg": "../../assets/photos/kd160-dubrovka.jpg", "built": true, "place": "КП Дубровка", "bath": false, "ord": 1}, {"code": "КД-166", "area": 166, "floors": 2, "specs": "2 этажа · 11 × 9 м · 4 спальни · терраса · котельная", "price": 3350000, "priceText": "3 350 000", "img": "../../assets/renders/kd166.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 9}, {"code": "КД-183", "area": 183, "floors": 2, "specs": "2 этажа · 10,2 × 10,5 м · 5 спален · терраса · сауна · котельная", "price": 3500000, "priceText": "3 500 000", "img": "../../assets/renders/kd183.jpg", "builtImg": "../../assets/photos/kd183-beloostrov-1.jpg", "built": true, "place": "Белоостров", "bath": false, "ord": 0}, {"code": "КД-172", "area": 172, "floors": 2, "specs": "2 этажа · 12 × 8 м · 3 спальни · второй свет · сауна · котельная", "price": 3550000, "priceText": "3 550 000", "img": "../../assets/renders/kd172.jpg", "builtImg": "../../assets/photos/kd172-luga.jpg", "built": true, "place": "Лужский р-н", "bath": false, "ord": 3}, {"code": "КД-213", "area": 213, "floors": 2, "specs": "2 этажа · 10,3 × 9,3 м · 4 спальни · терраса · котельная", "price": 4150000, "priceText": "4 150 000", "img": "../../assets/renders/kd213.jpg", "builtImg": "", "built": false, "place": "", "bath": false, "ord": 10}, {"code": "КБ-36", "area": 36, "floors": 1, "specs": "Баня · 6 × 6 м · терраса · комната отдыха · санузел", "price": 850000, "priceText": "850 000", "img": "../../assets/renders/kb36-banya.jpg", "builtImg": "", "built": false, "place": "", "bath": true, "ord": 16}];
+
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; ' +
+      (on ? 'background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A' : 'background: transparent; color: #1B1F1A; border: 1px solid #BDB6A6');
+
+    const tests = { all: () => true, one: (p) => p.floors === 1 && !p.bath, two: (p) => p.floors === 2, small: (p) => p.area <= 80 && !p.bath, big: (p) => p.area >= 120, built: (p) => p.built, bath: (p) => p.bath };
+    const F = [['all', 'Все'], ['built', 'Уже построены'], ['one', 'Одноэтажные'], ['two', 'Двухэтажные'], ['small', 'До 80 м²'], ['big', 'От 120 м²'], ['bath', 'Бани']];
+    const S = [['order', 'Рекомендуем'], ['price', 'Дешевле'], ['priceDesc', 'Дороже'], ['area', 'По площади']];
+    const f = this.state.f || 'all', s = this.state.s || 'order';
+    const sorter = { order: (a, b) => a.ord - b.ord, price: (a, b) => a.price - b.price, priceDesc: (a, b) => b.price - a.price, area: (a, b) => a.area - b.area }[s];
+    const seg = (on) => 'min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; font: inherit; font-size: 14px; cursor: pointer; ' + (on ? 'background: #1B1F1A; color: #F3F0E9' : 'background: transparent; color: #1B1F1A');
+    const items = P.filter(tests[f]).sort(sorter);
+    return {
+      filters: F.map(([id, label]) => ({ label, style: chip(id === f), pick: () => this.setState({ f: id }) })),
+      sorts: S.map(([id, label]) => ({ label, style: seg(id === s), pick: () => this.setState({ s: id }) })),
+      items, count: items.length, empty: items.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

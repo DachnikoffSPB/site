@@ -1,0 +1,154 @@
+[
+  {
+    "id": 1,
+    "type": "house",
+    "title": "ДФФ КД-183",
+    "place": "Белоостров",
+    "description": "Двухэтажный дом, 183 м²",
+    "photos": [
+      "assets/photos/kd183-beloostrov-1.jpg",
+      "assets/photos/kd183-beloostrov-2.jpg",
+      "assets/photos/kd183-beloostrov-3.jpg",
+      "assets/photos/kd183-beloostrov-4.jpg",
+      "assets/photos/kd183-beloostrov-5.jpg",
+      "assets/photos/kd183-beloostrov-6.jpg"
+    ],
+    "project_slug": "kd-183",
+    "sort_order": 1,
+    "show_in_hero": true
+  },
+  {
+    "id": 2,
+    "type": "house",
+    "title": "ДФФ КД-160",
+    "place": "КП Дубровка",
+    "description": "Одноэтажный дом с сауной, 160 м²",
+    "photos": [
+      "assets/photos/kd160-dubrovka.jpg"
+    ],
+    "project_slug": "kd-160",
+    "sort_order": 2,
+    "show_in_hero": true
+  },
+  {
+    "id": 3,
+    "type": "house",
+    "title": "ДФФ КД-172",
+    "place": "Лужский район",
+    "description": "Двухэтажный дом со вторым светом, 172 м²",
+    "photos": [
+      "assets/photos/kd172-luga.jpg"
+    ],
+    "project_slug": "kd-172",
+    "sort_order": 3,
+    "show_in_hero": true
+  },
+  {
+    "id": 4,
+    "type": "house",
+    "title": "ДФФ КД-54",
+    "place": "Реализация проекта",
+    "description": "Одноэтажный дом со вторым светом, 54 м²",
+    "photos": [
+      "assets/photos/kd54-1.jpg",
+      "assets/photos/kd54-2.jpg",
+      "assets/photos/kd54-interior.jpg"
+    ],
+    "project_slug": "kd-54",
+    "sort_order": 4,
+    "show_in_hero": false
+  },
+  {
+    "id": 5,
+    "type": "house",
+    "title": "ДФФ КД-81",
+    "place": "Реализация проекта",
+    "description": "Двухэтажный дом 7 × 7 м",
+    "photos": [
+      "assets/photos/kd81-7x7.jpg"
+    ],
+    "project_slug": "kd-81",
+    "sort_order": 5,
+    "show_in_hero": false
+  },
+  {
+    "id": 6,
+    "type": "house",
+    "title": "ДФФ КД-48",
+    "place": "Реализация проекта",
+    "description": "Компактный дом с террасой",
+    "photos": [
+      "assets/photos/kd48-1.jpg",
+      "assets/photos/kd48-2.jpg"
+    ],
+    "project_slug": null,
+    "sort_order": 6,
+    "show_in_hero": false
+  },
+  {
+    "id": 7,
+    "type": "house",
+    "title": "Каркасный дом",
+    "place": "КП Малиновка",
+    "description": "Дом с большой террасой",
+    "photos": [
+      "assets/photos/malinovka-1.jpg",
+      "assets/photos/malinovka-2.jpg"
+    ],
+    "project_slug": null,
+    "sort_order": 7,
+    "show_in_hero": false
+  },
+  {
+    "id": 8,
+    "type": "house",
+    "title": "Выставочный дом",
+    "place": "Барнхаус",
+    "description": "Интерьер со вторым светом",
+    "photos": [
+      "assets/photos/barnhouse-showhouse-interior.jpg"
+    ],
+    "project_slug": "kd-81-barn",
+    "sort_order": 8,
+    "show_in_hero": false
+  },
+  {
+    "id": 9,
+    "type": "bath",
+    "title": "Каркасная баня",
+    "place": "СНТ София",
+    "description": "Баня под ключ",
+    "photos": [
+      "assets/photos/banya-snt-sofia.jpg"
+    ],
+    "project_slug": null,
+    "sort_order": 9,
+    "show_in_hero": false
+  },
+  {
+    "id": 10,
+    "type": "finish",
+    "title": "Отделка дома",
+    "place": "СНТ Энергия",
+    "description": "Отделка каркасного дома",
+    "photos": [
+      "assets/photos/otdelka-snt-energiya.jpg"
+    ],
+    "project_slug": null,
+    "sort_order": 10,
+    "show_in_hero": false
+  },
+  {
+    "id": 11,
+    "type": "finish",
+    "title": "Отделка интерьера",
+    "place": "Матокса",
+    "description": "Внутренняя отделка",
+    "photos": [
+      "assets/photos/otdelka-matoksa.jpg"
+    ],
+    "project_slug": null,
+    "sort_order": 11,
+    "show_in_hero": false
+  }
+]

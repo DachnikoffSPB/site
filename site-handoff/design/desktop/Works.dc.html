@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дачникофф — построенные дома</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1F1A}a:hover{color:#8E4A1E}
+img{display:block;max-width:100%}
+
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B1F1A; background: #F3F0E9; min-height: 100vh">
+<div style="background: #1B1F1A; color: #EDE9DF; font-size: 14px; padding: 10px 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center"><span style="color: #F2B33D; font-weight: 600">Акция</span><span>Водосточная система в подарок к каждому дому</span></div>
+<header style="background: #F3F0E9">
+<div style="max-width: 1360px; margin: 0 auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="HomeC.dc.html" aria-label="Дачникофф — на главную" style="display: flex; align-items: flex-end; gap: 10px; text-decoration: none">
+<img src="../../assets/logo/dachnik-ink.svg" alt="" style="height: 50px; width: auto"><img src="../../assets/logo/wordmark-ink.svg" alt="Дачникофф" style="height: 32px; width: auto; margin-bottom: 2px">
+</a>
+<nav aria-label="Основное меню" style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px"><a href="Catalog.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid transparent">Проекты</a><a href="Works.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid #1B1F1A; font-weight: 600" aria-current="page">Построенные дома</a><a href="Packages.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid transparent">Комплектации</a><a href="Contacts.dc.html" style="text-decoration: none; color: #1B1F1A; padding: 6px 0; border-bottom: 2px solid transparent">О компании</a></nav>
+<div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<a href="tel:+78129781010" style="font-weight: 600; text-decoration: none; font-size: 15px">+7 (812) 978-10-10</a>
+<a href="Contacts.dc.html#form" style="background: #1B1F1A; color: #F3F0E9; padding: 0 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 500">Рассчитать дом</a>
+</div>
+</div>
+</header>
+<section style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 8px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Хлебные крошки" style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; color: #5B5F57"><a href="HomeC.dc.html" style="color: #5B5F57; text-decoration: none">Главная</a> <span aria-hidden="true">/</span> <span aria-current="page">Построенные дома</span></nav>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px"><p style="margin: 0; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #8E4A1E; font-weight: 600">Построенные дома</p><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 84px); line-height: 0.96; letter-spacing: -0.045em">Дома, которые уже стоят</h1></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3E423C; max-width: 440px">Фотографии с наших объектов в Петербурге и Ленобласти — без рендеров. Где дом построен по проекту из каталога, показываем ссылку на проект.</p>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 96px">
+<div role="group" aria-label="Тип объекта" style="display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid #CFC9BA">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+</div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 44px 28px">
+<sc-for list="{{ items }}" as="w" hint-placeholder-count="6">
+<article style="display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; background: #D9D4C7">
+<img src="{{ w.img }}" alt="{{ w.title }}, {{ w.place }}" style="width: 100%; height: 100%; object-fit: cover">
+<sc-if value="{{ w.hasMore }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 12px; bottom: 12px; background: rgba(243,240,233,.94); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500">+{{ w.more }} фото</span></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 500; letter-spacing: -0.02em">{{ w.title }}</span><span style="font-size: 14px; color: #5B5F57">{{ w.place }}</span></div>
+<span style="font-size: 15px; color: #3E423C">{{ w.text }}</span>
+<a href="{{ w.link }}" style="font-size: 15px; font-weight: 500">{{ w.linkText }}</a>
+</article>
+</sc-for>
+</div>
+</section>
+<section id="form" style="max-width: 1360px; margin: 0 auto; padding: 96px 40px">
+<div style="background: #E6E0D2; border-radius: 8px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<img src="../../assets/logo/dachnik-color.svg" alt="Дачник отдыхает на шезлонге" style="width: min(360px, 100%)">
+<h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1; letter-spacing: -0.035em">Хотите такой же дом?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3E423C">Оставьте телефон — подберём проект, рассчитаем смету и покажем построенные дома вживую.</p>
+<a href="tel:+78129781010" style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600; text-decoration: none; letter-spacing: -0.02em">+7 (812) 978-10-10</a>
+</div>
+<form style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3E423C">Имя
+<input type="text" name="name" placeholder="Как к вам обращаться" style="height: 52px; border: 1px solid #BDB6A6; border-radius: 6px; padding: 0 16px; font: inherit; font-size: 16px; background: #FBFAF6; color: #1B1F1A">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3E423C">Телефон
+<input type="tel" name="phone" placeholder="+7" style="height: 52px; border: 1px solid #BDB6A6; border-radius: 6px; padding: 0 16px; font: inherit; font-size: 16px; background: #FBFAF6; color: #1B1F1A">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3E423C">Проект
+<select name="project" style="height: 52px; border: 1px solid #BDB6A6; border-radius: 6px; padding: 0 12px; font: inherit; font-size: 16px; background: #FBFAF6; color: #1B1F1A">
+<option>Ещё не выбрал</option><option>ДФФ КД-54</option><option>ДФФ КД-81 (барн)</option><option>ДФФ КД-160</option><option>ДФФ КД-183</option><option>Индивидуальный проект</option>
+</select></label>
+<button type="button" style="margin-top: 6px; min-height: 56px; border: 0; border-radius: 999px; background: #1B1F1A; color: #F3F0E9; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Получить расчёт</button>
+</form>
+</div>
+</section>
+<footer style="background: #1F2620; color: #EDE9DF">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: flex-end; gap: 14px"><img src="../../assets/logo/dachnik-cream.svg" alt="" style="height: 80px; width: auto"><img src="../../assets/logo/wordmark-cream.svg" alt="Дачникофф" style="height: 44px; width: auto"></div>
+<nav aria-label="Меню в подвале" style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 15px"><a href="HomeC.dc.html" style="color: #EDE9DF; text-decoration: none">Главная</a><a href="Catalog.dc.html" style="color: #EDE9DF; text-decoration: none">Проекты</a><a href="Works.dc.html" style="color: #EDE9DF; text-decoration: none">Построенные дома</a><a href="Packages.dc.html" style="color: #EDE9DF; text-decoration: none">Комплектации</a><a href="Contacts.dc.html" style="color: #EDE9DF; text-decoration: none">О компании</a></nav>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: #C9C4B6; border-top: 1px solid rgba(237,233,223,.18); padding-top: 24px">
+<span><a href="tel:+78129781010" style="color: #EDE9DF; font-weight: 600; text-decoration: none">+7 (812) 978-10-10</a> · ежедневно 9:00–19:00</span>
+<a href="https://vk.com/dachnikoffnet" style="color: #EDE9DF">ВКонтакте</a>
+<span>Информация на сайте не является публичной офертой · © 2011–2026</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const W = [{"type": "house", "title": "ДФФ КД-183", "place": "Белоостров", "text": "Двухэтажный дом, 183 м²", "img": "../../assets/photos/kd183-beloostrov-1.jpg", "more": 2, "hasMore": true, "link": "Project.dc.html", "linkText": "Смотреть проект →"}, {"type": "house", "title": "ДФФ КД-160", "place": "КП Дубровка", "text": "Одноэтажный дом с сауной, 160 м²", "img": "../../assets/photos/kd160-dubrovka.jpg", "more": 0, "hasMore": false, "link": "Project.dc.html", "linkText": "Смотреть проект →"}, {"type": "house", "title": "ДФФ КД-172", "place": "Лужский район", "text": "Двухэтажный дом со вторым светом, 172 м²", "img": "../../assets/photos/kd172-luga.jpg", "more": 0, "hasMore": false, "link": "Project.dc.html", "linkText": "Смотреть проект →"}, {"type": "house", "title": "ДФФ КД-54", "place": "Реализация проекта", "text": "Одноэтажный дом со вторым светом, 54 м²", "img": "../../assets/photos/kd54-1.jpg", "more": 2, "hasMore": true, "link": "Project.dc.html", "linkText": "Смотреть проект →"}, {"type": "house", "title": "ДФФ КД-81", "place": "Реализация проекта", "text": "Двухэтажный дом 7 × 7 м", "img": "../../assets/photos/kd81-7x7.jpg", "more": 0, "hasMore": false, "link": "Project.dc.html", "linkText": "Смотреть проект →"}, {"type": "house", "title": "ДФФ КД-48", "place": "Реализация проекта", "text": "Компактный дом с террасой", "img": "../../assets/photos/kd48-1.jpg", "more": 1, "hasMore": true, "link": "Catalog.dc.html", "linkText": "Похожие проекты →"}, {"type": "house", "title": "Каркасный дом", "place": "КП Малиновка", "text": "Дом с большой террасой", "img": "../../assets/photos/malinovka-1.jpg", "more": 1, "hasMore": true, "link": "Catalog.dc.html", "linkText": "Похожие проекты →"}, {"type": "house", "title": "Выставочный дом", "place": "Барнхаус", "text": "Интерьер со вторым светом", "img": "../../assets/photos/barnhouse-showhouse-interior.jpg", "more": 0, "hasMore": false, "link": "Project.dc.html", "linkText": "Смотреть проект →"}, {"type": "bath", "title": "Каркасная баня", "place": "СНТ София", "text": "Баня под ключ", "img": "../../assets/photos/banya-snt-sofia.jpg", "more": 0, "hasMore": false, "link": "Catalog.dc.html", "linkText": "Похожие проекты →"}, {"type": "finish", "title": "Отделка дома", "place": "СНТ Энергия", "text": "Отделка каркасного дома", "img": "../../assets/photos/otdelka-snt-energiya.jpg", "more": 0, "hasMore": false, "link": "Catalog.dc.html", "linkText": "Похожие проекты →"}, {"type": "finish", "title": "Отделка интерьера", "place": "Матокса", "text": "Внутренняя отделка", "img": "../../assets/photos/otdelka-matoksa.jpg", "more": 0, "hasMore": false, "link": "Catalog.dc.html", "linkText": "Похожие проекты →"}];
+
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer; ' +
+      (on ? 'background: #1B1F1A; color: #F3F0E9; border: 1px solid #1B1F1A' : 'background: transparent; color: #1B1F1A; border: 1px solid #BDB6A6');
+
+    const F = [['all', 'Все объекты'], ['house', 'Дома'], ['bath', 'Бани'], ['finish', 'Отделка']];
+    const f = this.state.f || 'all';
+    return { filters: F.map(([id, label]) => ({ label, style: chip(id === f), pick: () => this.setState({ f: id }) })), items: W.filter((w) => f === 'all' || w.type === f) };
+  }
+}
+</script>
+</body>
+</html>

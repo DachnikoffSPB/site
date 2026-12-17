@@ -1,0 +1,796 @@
+{
+  "packages": [
+    {
+      "id": "outer",
+      "name": "Внешний контур",
+      "alias": "Базовый",
+      "price_from_rub_m2": 20000,
+      "price_to_rub_m2": 22000,
+      "purpose": "Снаружи полностью готовый дом без внутренней отделки",
+      "board": "Камерной сушки",
+      "insulation": null,
+      "roof": "Металлочерепица 0,5 мм",
+      "facade": "Имитация бруса, окрашена на производстве"
+    },
+    {
+      "id": "warm",
+      "name": "Тёплый контур",
+      "alias": "Круглогодичный",
+      "price_from_rub_m2": 37000,
+      "price_to_rub_m2": 40000,
+      "purpose": "Круглогодичное проживание",
+      "board": "Камерной сушки",
+      "insulation": {
+        "walls": "225–275 мм",
+        "floor": "250–300 мм",
+        "ceiling": "250–300 мм",
+        "roof": "250–300 мм",
+        "vapor_barrier": true
+      },
+      "roof": "Металлочерепица 0,5 мм",
+      "facade": "Имитация бруса, окрашена на производстве"
+    },
+    {
+      "id": "turnkey",
+      "name": "Дачный под ключ",
+      "alias": "Сезонный",
+      "price_from_rub_m2": 35000,
+      "price_to_rub_m2": 37000,
+      "purpose": "Сезонное проживание, с отделкой",
+      "board": "Камерной сушки, строганая, с фаской",
+      "insulation": {
+        "walls": "150 мм",
+        "floor": "150 мм",
+        "ceiling": "150 мм",
+        "roof": "150–200 мм",
+        "vapor_barrier": true
+      },
+      "roof": "Металлочерепица 0,45 мм",
+      "facade": "Имитация бруса, покраска — опция"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "code": "ДФФ КД-47",
+      "slug": "kd-47",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 47,
+      "size": "9,5 × 5 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 3,5 × 1,5 м"
+      ],
+      "price_from_rub": 950000,
+      "sort_order": 16,
+      "is_visible": true,
+      "render": "/img/renders/kd47-9.5x5.jpg",
+      "cut": "/img/cut/kd47-9.5x5.webp?v=4",
+      "photos": [
+        "/img/renders/kd47-9.5x5.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-47-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 2,
+      "code": "ДФФ КД-50",
+      "slug": "kd-50",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 50,
+      "size": "10 × 5 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 5,3 × 1,5 м"
+      ],
+      "price_from_rub": 980000,
+      "sort_order": 15,
+      "is_visible": true,
+      "render": "/img/renders/kd50.jpg",
+      "cut": "/img/cut/kd50.webp?v=4",
+      "photos": [
+        "/img/renders/kd50.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-50-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 3,
+      "code": "ДФФ КД-55",
+      "slug": "kd-55",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 55,
+      "size": "6 × 4 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 3,5 × 2 м"
+      ],
+      "price_from_rub": 990000,
+      "sort_order": 14,
+      "is_visible": true,
+      "render": "/img/renders/kd55.jpg",
+      "cut": "/img/cut/kd55.webp?v=4",
+      "photos": [
+        "/img/renders/kd55.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-55-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-55-plan-2.jpg",
+          "label": "План 2-го этажа"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 4,
+      "code": "ДФФ КД-47",
+      "slug": "kd-47-6x6",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 47,
+      "size": "6 × 6 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 6 × 2 м"
+      ],
+      "price_from_rub": 999000,
+      "sort_order": 16,
+      "is_visible": true,
+      "render": "/img/renders/kd47-6x6.jpg",
+      "cut": "/img/cut/kd47-6x6.webp?v=4",
+      "photos": [
+        "/img/renders/kd47-6x6.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-47-6x6-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": {
+        "place": "Реализация проекта",
+        "photos": [
+          "/img/photos/kd48-1.jpg",
+          "/img/photos/kd48-2.jpg"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "code": "ДФФ КД-62",
+      "slug": "kd-62",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 62,
+      "size": "6 × 9 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 2 × 4 м"
+      ],
+      "price_from_rub": 1250000,
+      "sort_order": 12,
+      "is_visible": true,
+      "render": "/img/renders/kd62.jpg",
+      "cut": "/img/cut/kd62.webp?v=4",
+      "photos": [
+        "/img/renders/kd62.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-62-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 6,
+      "code": "ДФФ КД-64",
+      "slug": "kd-64",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 64,
+      "size": "8 × 8 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 3,5 × 2 м"
+      ],
+      "price_from_rub": 1290000,
+      "sort_order": 7,
+      "is_visible": true,
+      "render": "/img/renders/kd64.jpg",
+      "cut": "/img/cut/kd64.webp?v=4",
+      "photos": [
+        "/img/renders/kd64.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-64-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": {
+        "place": "Реализация проекта",
+        "photos": [
+          "/img/photos/kd64-exterior.jpg"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "code": "ДФФ КД-72",
+      "slug": "kd-72",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 72,
+      "size": "6 × 6 м",
+      "bedrooms": null,
+      "features": [],
+      "price_from_rub": 1490000,
+      "sort_order": 13,
+      "is_visible": true,
+      "render": "/img/renders/kd72.jpg",
+      "cut": "/img/cut/kd72.webp?v=4",
+      "photos": [
+        "/img/renders/kd72.jpg"
+      ],
+      "plans": [],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 8,
+      "code": "ДФФ КД-54",
+      "slug": "kd-54",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 54,
+      "size": "6 × 7 м",
+      "bedrooms": 2,
+      "features": [
+        "второй свет",
+        "панорамные окна"
+      ],
+      "price_from_rub": 1780000,
+      "sort_order": 3,
+      "is_visible": true,
+      "render": "/img/renders/kd54.jpg",
+      "cut": "/img/cut/kd54.webp?v=4",
+      "photos": [
+        "/img/renders/kd54.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-54-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": true,
+      "hero_order": 5,
+      "hero_title": "Этот — со вторым светом",
+      "hero_tab": "Второй свет",
+      "hero_photo": "/img/photos/kd54-1.jpg",
+      "show_in_built": true,
+      "built_house": {
+        "place": "Реализация проекта",
+        "photos": [
+          "/img/photos/kd54-1.jpg",
+          "/img/photos/kd54-2.jpg",
+          "/img/photos/kd54-interior.jpg"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "code": "ДФФ КД-81",
+      "slug": "kd-81",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 81,
+      "size": "7 × 7 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 3,2 × 1,2 м"
+      ],
+      "price_from_rub": 1990000,
+      "sort_order": 6,
+      "is_visible": true,
+      "render": "/img/renders/kd81-7x7.jpg",
+      "cut": "/img/cut/kd81-7x7.webp?v=4",
+      "photos": [
+        "/img/renders/kd81-7x7.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-81-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-81-plan-2.jpg",
+          "label": "План 2-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-81-plan-3.jpg",
+          "label": "Вариант 1-го этажа с сауной"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": {
+        "place": "Реализация проекта",
+        "photos": [
+          "/img/photos/kd81-7x7.jpg"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "code": "ДФФ КД-138",
+      "slug": "kd-138",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 138,
+      "size": "12 × 9 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 12 × 2,5 м",
+        "кладовка"
+      ],
+      "price_from_rub": 2438000,
+      "sort_order": 9,
+      "is_visible": true,
+      "render": "/img/renders/kd138.jpg",
+      "cut": "/img/cut/kd138.webp?v=4",
+      "photos": [
+        "/img/renders/kd138.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-138-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 11,
+      "code": "ДФФ КД-75",
+      "slug": "kd-75",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 75,
+      "size": "7,5 × 9 м",
+      "bedrooms": 3,
+      "features": [
+        "терраса 4 × 2 м"
+      ],
+      "price_from_rub": 2480000,
+      "sort_order": 8,
+      "is_visible": true,
+      "render": "/img/renders/kd75.jpg",
+      "cut": "/img/cut/kd75.webp?v=4",
+      "photos": [
+        "/img/renders/kd75.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-75-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 12,
+      "code": "ДФФ КД-81 барн",
+      "slug": "kd-81-barn",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 81,
+      "size": "6 × 9 м",
+      "bedrooms": null,
+      "features": [
+        "второй свет",
+        "терраса 6 × 1 м"
+      ],
+      "price_from_rub": 2999000,
+      "sort_order": 5,
+      "is_visible": true,
+      "render": "/img/renders/kd81-barn.jpg",
+      "cut": "/img/cut/kd81-barn.webp?v=4",
+      "photos": [
+        "/img/renders/kd81-barn.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-81-barn-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-81-barn-plan-2.jpg",
+          "label": "План 2-го этажа"
+        }
+      ],
+      "show_in_hero": true,
+      "hero_order": 6,
+      "hero_title": "А это наш выставочный барнхаус",
+      "hero_tab": "Выставочный дом",
+      "hero_photo": "/img/photos/kd81-barn-exterior.jpg",
+      "show_in_built": true,
+      "built_house": {
+        "place": "Барнхаус",
+        "photos": [
+          "/img/photos/kd81-barn-exterior.jpg",
+          "/img/photos/barnhouse-showhouse-interior.jpg"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "code": "ДФФ КД-160",
+      "slug": "kd-160",
+      "type": "house",
+      "floors": 1,
+      "area_m2": 160,
+      "size": "14,65 × 9,35 м",
+      "bedrooms": null,
+      "features": [
+        "терраса 7 × 2,7 м",
+        "сауна"
+      ],
+      "price_from_rub": 3333333,
+      "sort_order": 2,
+      "is_visible": true,
+      "render": "/img/renders/kd160.jpg",
+      "cut": "/img/cut/kd160.webp?v=4",
+      "photos": [
+        "/img/renders/kd160.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-160-plan-1.jpg",
+          "label": "План дома"
+        }
+      ],
+      "show_in_hero": true,
+      "hero_order": 3,
+      "hero_title": "Этот — в КП Дубровка",
+      "hero_tab": "КП Дубровка",
+      "hero_photo": "/img/photos/kd160-dubrovka-sunny.jpg",
+      "show_in_built": true,
+      "built_house": {
+        "place": "КП Дубровка",
+        "photos": [
+          "/img/photos/kd160-dubrovka-sunny.jpg",
+          "/img/photos/kd160-dubrovka.jpg"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "code": "ДФФ КД-166",
+      "slug": "kd-166",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 166,
+      "size": "11 × 9 м",
+      "bedrooms": 4,
+      "features": [
+        "терраса",
+        "котельная"
+      ],
+      "price_from_rub": 3350000,
+      "sort_order": 10,
+      "is_visible": true,
+      "render": "/img/renders/kd166.jpg",
+      "cut": "/img/cut/kd166.webp?v=4",
+      "photos": [
+        "/img/renders/kd166.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-166-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-166-plan-2.jpg",
+          "label": "План 2-го этажа"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 15,
+      "code": "ДФФ КД-183",
+      "slug": "kd-183",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 183,
+      "size": "10,2 × 10,5 м",
+      "bedrooms": 5,
+      "features": [
+        "терраса",
+        "сауна",
+        "котельная"
+      ],
+      "price_from_rub": 3500000,
+      "sort_order": 1,
+      "is_visible": true,
+      "render": "/img/renders/kd183.jpg",
+      "cut": "/img/cut/kd183.webp?v=4",
+      "photos": [
+        "/img/renders/kd183.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-183-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-183-plan-2.jpg",
+          "label": "План 2-го этажа"
+        }
+      ],
+      "show_in_hero": true,
+      "hero_order": 2,
+      "hero_title": "Такой же — в КП «Мечта»",
+      "hero_tab": "КП «Мечта»",
+      "hero_photo": "/img/photos/kd183-beloostrov-4.jpg",
+      "show_in_built": true,
+      "built_house": {
+        "place": "Белоостров",
+        "photos": [
+          "/img/photos/kd183-beloostrov-4.jpg",
+          "/img/photos/kd183-beloostrov-1.jpg",
+          "/img/photos/kd183-beloostrov-2.jpg",
+          "/img/photos/kd183-beloostrov-3.jpg",
+          "/img/photos/kd183-beloostrov-5.jpg",
+          "/img/photos/kd183-beloostrov-6.jpg"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "code": "ДФФ КД-172",
+      "slug": "kd-172",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 172,
+      "size": "12 × 8 м",
+      "bedrooms": 3,
+      "features": [
+        "второй свет",
+        "сауна",
+        "котельная"
+      ],
+      "price_from_rub": 3550000,
+      "sort_order": 4,
+      "is_visible": true,
+      "render": "/img/renders/kd172.jpg",
+      "cut": "/img/cut/kd172.webp?v=4",
+      "photos": [
+        "/img/renders/kd172.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-172-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-172-plan-2.jpg",
+          "label": "План 2-го этажа"
+        }
+      ],
+      "show_in_hero": true,
+      "hero_order": 4,
+      "hero_title": "Этот — в Лужском районе",
+      "hero_tab": "Лужский район",
+      "hero_photo": "/img/photos/kd172-luga.jpg",
+      "show_in_built": true,
+      "built_house": {
+        "place": "Лужский район",
+        "photos": [
+          "/img/photos/kd172-luga.jpg"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "code": "ДФФ КД-213",
+      "slug": "kd-213",
+      "type": "house",
+      "floors": 2,
+      "area_m2": 213,
+      "size": "10,3 × 9,3 м",
+      "bedrooms": 4,
+      "features": [
+        "терраса",
+        "котельная"
+      ],
+      "price_from_rub": 4150000,
+      "sort_order": 11,
+      "is_visible": true,
+      "render": "/img/renders/kd213.jpg",
+      "cut": "/img/cut/kd213.webp?v=4",
+      "photos": [
+        "/img/renders/kd213.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kd-213-plan-1.jpg",
+          "label": "План 1-го этажа"
+        },
+        {
+          "src": "/img/plans/kd-213-plan-2.jpg",
+          "label": "План 2-го этажа"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    },
+    {
+      "id": 18,
+      "code": "ДФФ КБ-36",
+      "slug": "kb-36",
+      "type": "banya",
+      "floors": 1,
+      "area_m2": 36,
+      "size": "6 × 6 м",
+      "bedrooms": null,
+      "features": [
+        "терраса",
+        "комната отдыха",
+        "санузел"
+      ],
+      "price_from_rub": 850000,
+      "sort_order": 17,
+      "is_visible": true,
+      "render": "/img/renders/kb36-banya.jpg",
+      "cut": "/img/cut/kb36-banya.webp?v=4",
+      "photos": [
+        "/img/renders/kb36-banya.jpg"
+      ],
+      "plans": [
+        {
+          "src": "/img/plans/kb-36-plan-1.jpg",
+          "label": "План бани"
+        }
+      ],
+      "show_in_hero": false,
+      "hero_order": 99,
+      "hero_title": "",
+      "hero_tab": "",
+      "hero_photo": "",
+      "show_in_built": false,
+      "built_house": null
+    }
+  ],
+  "extra_hero": [
+    {
+      "id": "malinovka",
+      "img": "/img/photos/malinovka-1.jpg",
+      "title": "Этот дом мы построили: КП Малиновка",
+      "meta": "Каркасный дом",
+      "place": "КП Малиновка",
+      "href": "#built",
+      "cta": "Все построенные дома"
+    }
+  ],
+  "gallery_extra": [
+    {
+      "title": "Каркасный дом",
+      "place": "КП Малиновка",
+      "photos": [
+        "/img/photos/malinovka-1.jpg",
+        "/img/photos/malinovka-2.jpg"
+      ]
+    },
+    {
+      "title": "Каркасная баня",
+      "place": "СНТ София",
+      "photos": [
+        "/img/photos/banya-snt-sofia.jpg"
+      ]
+    },
+    {
+      "title": "Отделка дома",
+      "place": "СНТ Энергия",
+      "photos": [
+        "/img/photos/otdelka-snt-energiya.jpg"
+      ]
+    },
+    {
+      "title": "Отделка интерьера",
+      "place": "Матокса",
+      "photos": [
+        "/img/photos/otdelka-matoksa.jpg"
+      ]
+    }
+  ],
+  "leads": []
+}

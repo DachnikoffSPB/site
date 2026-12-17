@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.qa/
+
+# Локальные загрузки из админки и временные архивы деплоя
+public/img/uploads/
+deploy/dist.tar.gz
+
+# Окружение и секреты
+.env
+.env.*
+!.env.example
+
+# IDE, редакторы и агенты
+.idea/
+.vscode/
+.claude/
+.impeccable/
+
+# ОС и логи
+.DS_Store
+Thumbs.db
+*.log

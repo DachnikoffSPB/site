@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Дачникофф — Админка</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/brand/dachnik-ink.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Экран входа в админку -->
+  <div class="adm-auth" data-auth>
+    <form class="adm-auth__card" data-auth-form>
+      <div class="adm-brand">
+        <img src="/brand/dachnik-ink.svg" alt="" width="48" height="26" />
+        <div>
+          <strong>Дачникофф</strong>
+          <span class="adm-badge">Вход в админку</span>
+        </div>
+      </div>
+      <label class="adm-fld"><span>Логин</span><input name="login" autocomplete="username" required placeholder="admin" /></label>
+      <label class="adm-fld"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required placeholder="•••••" /></label>
+      <p class="adm-auth__err" data-auth-err hidden>Неверный логин или пароль</p>
+      <button class="adm-btn adm-btn--ink adm-auth__btn" type="submit">Войти</button>
+    </form>
+  </div>
+
+  <div class="adm-shell" data-shell hidden>
+    <!-- Левая панель навигации -->
+    <aside class="adm-side" aria-label="Навигация админки">
+      <div class="adm-brand">
+        <img src="/brand/dachnik-ink.svg" alt="" width="44" height="24" />
+        <div>
+          <strong>Дачникофф</strong>
+          <span class="adm-badge">Админка</span>
+        </div>
+      </div>
+      <nav class="adm-tabs" role="tablist">
+        <button class="adm-tab is-on" type="button" role="tab" data-tab="leads" aria-selected="true">
+          <span>Заявки</span>
+          <span class="adm-pill" data-leads-badge>0</span>
+        </button>
+        <button class="adm-tab" type="button" role="tab" data-tab="projects" aria-selected="false">
+          <span>Проекты</span>
+          <span class="adm-pill" data-projects-badge>0</span>
+        </button>
+      </nav>
+      <div class="adm-side__foot">
+        <a class="adm-site-link" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button class="adm-logout" type="button" data-logout>Выйти</button>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <!-- Вкладка: Заявки -->
+      <section class="adm-sec" data-panel="leads">
+        <div class="adm-sec__head">
+          <div>
+            <h1>Заявки с сайта</h1>
+            <p class="adm-sub">Все заявки из форм расчёта на главной и в карточках проектов.</p>
+          </div>
+          <button class="adm-btn adm-btn--ghost" type="button" data-refresh>Обновить</button>
+        </div>
+        <div class="adm-leads" data-leads-list></div>
+      </section>
+
+      <!-- Вкладка: Проекты -->
+      <section class="adm-sec" data-panel="projects" hidden>
+        <!-- Цены комплектаций -->
+        <div class="adm-card adm-packs">
+          <div class="adm-card__head">
+            <div>
+              <h2>Цены комплектаций (тариф за м²)</h2>
+              <p class="adm-sub">Изменение тарифа сразу пересчитывает цены во всех карточках проектов и на главной.</p>
+            </div>
+            <button class="adm-btn adm-btn--ink" type="button" data-save-packs>Сохранить тарифы</button>
+          </div>
+          <div class="adm-packs__grid" data-packs-editor></div>
+        </div>
+
+        <!-- Список проектов -->
+        <div class="adm-sec__head" style="margin-top: 28px;">
+          <div>
+            <h1>Проекты</h1>
+            <p class="adm-sub">Добавляйте и редактируйте дома, планировки, построенные объекты, фото для главной и видимость.</p>
+          </div>
+          <div class="adm-actions">
+            <input class="adm-search" type="search" placeholder="Поиск по названию…" data-search />
+            <button class="adm-btn adm-btn--ink" type="button" data-add-project>+ Добавить проект</button>
+          </div>
+        </div>
+        <div class="adm-projects" data-projects-list></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модалка редактирования / создания проекта -->
+  <dialog class="adm-modal" data-proj-modal>
+    <div class="adm-modal__box">
+      <div class="adm-modal__head">
+        <h2 data-modal-title>Редактировать проект</h2>
+        <button class="adm-x" type="button" data-modal-close aria-label="Закрыть">×</button>
+      </div>
+      <form class="adm-form" data-proj-form>
+        <div class="adm-form__body">
+          <fieldset class="adm-group">
+            <legend>Основные параметры</legend>
+            <div class="adm-grid-3">
+              <label class="adm-fld"><span>Название *</span><input name="code" required placeholder="ДФФ КД-183" /></label>
+              <label class="adm-fld"><span>Slug (URL-код) *</span><input name="slug" required placeholder="kd-183" /></label>
+              <label class="adm-fld"><span>Тип</span>
+                <select name="type">
+                  <option value="house">Дом</option>
+                  <option value="banya">Баня</option>
+                </select>
+              </label>
+              <label class="adm-fld"><span>Площадь, м² *</span><input name="area_m2" type="number" min="1" required /></label>
+              <label class="adm-fld"><span>Размер</span><input name="size" placeholder="10,2 × 10,5 м" /></label>
+              <label class="adm-fld"><span>Этажность</span><input name="floors" type="number" min="1" max="3" value="1" /></label>
+              <label class="adm-fld"><span>Спальни (если есть)</span><input name="bedrooms" type="number" min="0" max="10" placeholder="—" /></label>
+              <label class="adm-fld"><span>Порядок сортировки</span><input name="sort_order" type="number" value="20" /></label>
+            </div>
+            <label class="adm-fld"><span>Особенности (через запятую)</span><input name="features" placeholder="терраса, сауна, котельная" /></label>
+            <label class="adm-chk"><input type="checkbox" name="is_visible" checked /><span>Отображать проект на сайте (снимите галочку, чтобы скрыть)</span></label>
+          </fieldset>
+
+          <fieldset class="adm-group">
+            <legend>Тарифы комплектаций</legend>
+            <label class="adm-chk"><input type="checkbox" name="custom_tariffs" /><span>Уникальный тариф (не опираться на общие тарифы комплектаций, задать вручную для этого проекта)</span></label>
+            <p class="adm-hint" data-tariffs-hint></p>
+            <div class="adm-grid-3" data-custom-tariffs-fields>
+              <label class="adm-fld"><span>Внешний контур, ₽/м²</span><input name="tariff_outer" type="number" min="0" step="500" /></label>
+              <label class="adm-fld"><span>Дачный под ключ, ₽/м²</span><input name="tariff_turnkey" type="number" min="0" step="500" /></label>
+              <label class="adm-fld"><span>Тёплый контур, ₽/м²</span><input name="tariff_warm" type="number" min="0" step="500" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="adm-group">
+            <legend>Фотографии проекта (визуализации)</legend>
+            <p class="adm-hint">Перетаскивайте фото или нажимайте стрелки `← / →`, чтобы менять порядок. Первое фото — обложка проекта.</p>
+            <div class="adm-media-list" data-edit-photos></div>
+            <div class="adm-upload-row">
+              <label class="adm-btn adm-btn--ghost adm-upload-btn">
+                + Загрузить фото
+                <input type="file" accept="image/*" multiple hidden data-upload-photos />
+              </label>
+              <input class="adm-url-in" type="text" placeholder="или вставьте URL (/img/renders/...)" data-url-photos />
+              <button class="adm-btn adm-btn--ghost" type="button" data-add-url-photos>Добавить URL</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="adm-group">
+            <legend>Планировки дома</legend>
+            <p class="adm-hint">Отображаются на странице проекта с возможностью увеличить и приблизить.</p>
+            <div class="adm-plans-list" data-edit-plans></div>
+            <div class="adm-upload-row">
+              <label class="adm-btn adm-btn--ghost adm-upload-btn">
+                + Загрузить планировку
+                <input type="file" accept="image/*" multiple hidden data-upload-plans />
+              </label>
+              <input class="adm-url-in" type="text" placeholder="или URL планировки (/img/plans/...)" data-url-plans />
+              <button class="adm-btn adm-btn--ghost" type="button" data-add-url-plans>Добавить URL</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="adm-group">
+            <legend>Отображение на Главной (первые фото Hero)</legend>
+            <label class="adm-chk"><input type="checkbox" name="show_in_hero" /><span>Показывать этот проект в слайдере на первом экране Главной</span></label>
+            <div class="adm-grid-3" data-hero-fields>
+              <label class="adm-fld"><span>Заголовок слайда</span><input name="hero_title" placeholder="Такой же — в КП «Мечта»" /></label>
+              <label class="adm-fld"><span>Подпись таба внизу</span><input name="hero_tab" placeholder="КП «Мечта»" /></label>
+              <label class="adm-fld"><span>Порядок в Hero</span><input name="hero_order" type="number" value="10" /></label>
+            </div>
+            <div class="adm-upload-row" data-hero-fields>
+              <input class="adm-url-in" name="hero_photo" type="text" placeholder="Фото для слайда (если пусто — возьмётся фото построенного дома или рендер)" />
+              <label class="adm-btn adm-btn--ghost adm-upload-btn">
+                Загрузить фото Hero
+                <input type="file" accept="image/*" hidden data-upload-hero />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="adm-group">
+            <legend>Построенный дом и блок «Проекты, которые уже стоят»</legend>
+            <label class="adm-chk"><input type="checkbox" name="has_built" /><span>К проекту прикреплён построенный дом</span></label>
+            <label class="adm-chk"><input type="checkbox" name="show_in_built" /><span>Показывать в блоке «Проекты, которые уже стоят» (Проект слева, готовый дом справа)</span></label>
+            <div data-built-fields>
+              <label class="adm-fld"><span>Где построен (локация)</span><input name="built_place" placeholder="Белоостров / КП Дубровка / Лужский район" /></label>
+              <div class="adm-media-list" data-edit-built-photos style="margin-top: 10px;"></div>
+              <div class="adm-upload-row">
+                <label class="adm-btn adm-btn--ghost adm-upload-btn">
+                  + Загрузить фото построенного дома
+                  <input type="file" accept="image/*" multiple hidden data-upload-built />
+                </label>
+                <input class="adm-url-in" type="text" placeholder="или URL фото (/img/photos/...)" data-url-built />
+                <button class="adm-btn adm-btn--ghost" type="button" data-add-url-built>Добавить URL</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="adm-modal__foot">
+          <button class="adm-btn adm-btn--danger" type="button" data-modal-delete>Удалить проект</button>
+          <div class="adm-modal__foot-r">
+            <button class="adm-btn adm-btn--ghost" type="button" data-modal-cancel>Отмена</button>
+            <button class="adm-btn adm-btn--ink" type="submit">Сохранить проект</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="adm-toast" data-toast hidden></div>
+
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>
