@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Выкладка сайта на сервер СервисКлимат:
-#   bash deploy/deploy.sh          — собрать dist и выложить в /opt/dachnikoff-v2 (https://62.173.152.236:8445)
+#   bash deploy/deploy.sh          — собрать dist и выложить в /opt/dachnikoff-v2 (https://dachnikoff.gommgo.ru)
 #   bash deploy/deploy.sh --check  — только проверить статус
 set -euo pipefail
 
 HOST="${DEPLOY_HOST:-servisklimat}"
 REMOTE=/opt/dachnikoff-v2
-URL="${SITE_URL:-https://62.173.152.236:8445}"
+URL="${SITE_URL:-https://dachnikoff.gommgo.ru}"
 cd "$(dirname "$0")/.."
 step() { printf '\n==> %s\n' "$*"; }
 
