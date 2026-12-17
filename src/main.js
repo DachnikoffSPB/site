@@ -79,10 +79,7 @@ const bySlug = Object.fromEntries(items.map((p) => [p.slug, p]))
 const specs = (p) => `${p.type === 'banya' ? 'Баня' : p.floors + NB + (p.floors === 1 ? 'этаж' : 'этажа')} · ${p.size}`
 
 const projCountEl = $('[data-proj-count]')
-if (projCountEl) {
-  projCountEl.dataset.count = String(items.length)
-  projCountEl.textContent = String(items.length)
-}
+if (projCountEl) projCountEl.textContent = String(items.length)
 const pairsAllEl = $('[data-pairs-all]')
 if (pairsAllEl) pairsAllEl.textContent = `Все ${items.length} проектов →`
 
@@ -456,14 +453,8 @@ const SORTS = {
   area: (a, b) => a.area_m2 - b.area_m2,
 }
 const state = { f: 'all', s: 'order' }
-let cardBatchTriggers = []
 let activeFlip = null
 function applyCatalog() {
-  // Снимаем входную batch-анимацию карточек, чтобы она не конфликтовала с фильтрами
-  if (cardBatchTriggers.length) {
-    cardBatchTriggers.forEach((t) => t.kill())
-    cardBatchTriggers = []
-  }
   // Корректно завершаем предыдущую Flip-анимацию при быстром переключении фильтров
   if (activeFlip) { activeFlip.kill(); activeFlip = null }
   gsap.killTweensOf(cards)
@@ -843,7 +834,7 @@ const BUILT_PAIRS = items.filter((p) => p.show_in_built && p.built).sort((a, b) 
 $('[data-pairs]').innerHTML = BUILT_PAIRS.map((p, i) => {
   const featStr = p.features?.length ? ' · ' + p.features.join(' · ') : ''
   return `
-  <article class="pair" data-up>
+  <article class="pair">
     <div class="pair__code">${String(i + 1).padStart(2, '0')}<br />${p.code}</div>
     <div class="pair__info">
       <span class="pair__area">${p.area_m2}${NB}м²</span>
@@ -866,7 +857,7 @@ $('[data-pairs]').innerHTML = BUILT_PAIRS.map((p, i) => {
 
 /* ---------- Комплектации ---------- */
 $('[data-packs]').innerHTML = ['outer', 'turnkey', 'warm'].map((id) => packages.find((p) => p.id === id)).filter(Boolean).map((pk, i) => `
-  <a href="#contact" class="pack${pk.id === 'warm' ? ' pack--deep' : ''}" data-up>
+  <a href="#contact" class="pack${pk.id === 'warm' ? ' pack--deep' : ''}">
     <span class="pack__num">0${i + 1}${pk.alias ? ' · ' + pk.alias : ''}</span>
     <h3 class="pack__name">${pk.name}</h3>
     <p class="pack__text">${pk.purpose}</p>
@@ -904,66 +895,10 @@ $('[data-packs]').innerHTML = ['outer', 'turnkey', 'warm'].map((id) => packages.
   }))
 }
 
-/* ---------- Появления ---------- */
-function splitWords(el) {
-  const out = []
-  const walk = (node, inEm) => {
-    ;[...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        n.textContent.split(/(\s+)/).forEach((t) => {
-          if (!t) return
-          if (/^\s+$/.test(t)) return out.push(document.createTextNode(' '))
-          const w = document.createElement('span')
-          w.className = 'sw'
-          w.innerHTML = inEm ? `<span><em>${t}</em></span>` : `<span>${t}</span>`
-          out.push(w)
-        })
-      } else if (n.nodeType === 1) walk(n, inEm || n.tagName === 'EM')
-    })
-  }
-  walk(el, false)
-  el.textContent = ''
-  out.forEach((p) => el.appendChild(p))
-  return $$('.sw > span', el)
-}
-$$('[data-split]').forEach((el) => {
-  const words = splitWords(el)
-  if (!reduce) gsap.from(words, { yPercent: 110, duration: 1.1, ease: EASE, stagger: 0.05, scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
-})
-if (!reduce) {
-  ScrollTrigger.batch('[data-up]', { start: 'top 92%', once: true, onEnter: (els) => gsap.from(els, { opacity: 0, y: 48, duration: 0.9, ease: EASE, stagger: 0.08, clearProps: 'transform,opacity' }) })
-  cardBatchTriggers = ScrollTrigger.batch('.card', { start: 'top 92%', once: true, onEnter: (els) => gsap.from(els, { opacity: 0, y: 60, duration: 0.9, ease: EASE, stagger: 0.07, clearProps: 'transform,opacity' }) })
-}
-$$('[data-count]').forEach((el) => {
-  if (reduce) return
-  const to = Number(el.dataset.count); const o = { v: 0 }
-  el.textContent = '0'
-  ScrollTrigger.create({
-    trigger: el, start: 'top 96%', once: true,
-    onEnter: () => gsap.to(o, {
-      v: to, duration: 0.55, ease: 'power2.out',
-      onUpdate: () => (el.textContent = Math.round(o.v)),
-      onComplete: () => (el.textContent = String(to)),
-    }),
-  })
-})
-{
-  const m = $('[data-scrub]')
-  if (isDesktopFine && !reduce) {
-    m.innerHTML = m.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')
-    gsap.to($$('.w', m), { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: m, start: 'top 85%', end: 'bottom 50%', scrub: true } })
-  } else if (!reduce) {
-    gsap.from(m, { opacity: 0.25, y: 20, duration: 0.7, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: m, start: 'top 88%', once: true } })
-  }
-}
-
 /* ---------- Галерея по скроллу (десктоп; на тач-экранах — нативный горизонтальный свайп) ---------- */
 if (!reduce && isDesktopFine) {
   gsap.fromTo('[data-row="1"]', { xPercent: 0 }, { xPercent: -18, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } })
   gsap.fromTo('[data-row="2"]', { xPercent: -18 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } })
-}
-if (!reduce) {
-  gsap.from('.cta__house', { x: 120, opacity: 0, duration: 1.2, ease: EASE, scrollTrigger: { trigger: '.cta', start: 'top 75%', once: true } })
 }
 
 /* ---------- Активный пункт меню (после закреплённых секций) ---------- */
