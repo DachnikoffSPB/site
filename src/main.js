@@ -101,6 +101,13 @@ function scrollToTarget(target) {
   else window.scrollTo(0, target.getBoundingClientRect().top + scrollY + off)
 }
 document.addEventListener('click', (e) => {
+  const slugLink = e.target.closest('a[data-slug]')
+  if (slugLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault()
+    closeMenu()
+    openDrawer(slugLink.dataset.slug || null, slugLink.dataset.view || null)
+    return
+  }
   const a = e.target.closest('a[href^="#"]')
   if (!a) return
   const id = a.getAttribute('href')
@@ -170,7 +177,6 @@ const heroTabsWrap = $('[data-hero-tabs]')
 const heroCue = $('[data-hero-cue]')
 
 heroSlidesWrap.innerHTML = HERO_SLIDES.map((s, k) => {
-  const tag = k === 0 ? 'h1' : 'p'
   const posStyle = `--pos-d:${s.pos || '50% 50%'};--pos-m:${s.posMobile || s.pos || '50% 48%'}`
   const wp = webpOf(s.img, false)
   const mediaHtml = k === 0
@@ -185,13 +191,13 @@ heroSlidesWrap.innerHTML = HERO_SLIDES.map((s, k) => {
     <div class="ph">${mediaHtml}</div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__fg">
-      <${tag} class="hero__title">
+      <p class="hero__title">
         <span class="sr">${s.title}</span>
         ${s.title.split(/\s+/).map((w, j) => `<span class="ttl" aria-hidden="true"><span style="animation-delay:${(0.28 + j * 0.07).toFixed(2)}s">${w}</span></span>`).join('')}
-      </${tag}>
+      </p>
       <div class="meta">
         <span>${s.meta}</span>
-        <a class="btn btn--light" href="${s.href}"${s.slug ? ` data-slug="${s.slug}"` : ''}>${s.cta}</a>
+        <a class="btn btn--light" href="${s.slug ? `/proekty/${s.slug}/` : s.href}"${s.slug ? ` data-slug="${s.slug}"` : ''}>${s.cta}</a>
       </div>
     </div>
   </div>`
@@ -416,7 +422,7 @@ syncHeader()
 /* ---------- Каталог ---------- */
 const grid = $('[data-grid]')
 grid.innerHTML = [...items].sort((a, b) => a.sort_order - b.sort_order).map((p) => `
-  <a class="card" href="#contact" data-slug="${p.slug}" data-order="${p.sort_order}" data-price="${p.price_from_rub}" data-area="${p.area_m2}">
+  <a class="card" href="/proekty/${p.slug}/" data-slug="${p.slug}" data-order="${p.sort_order}" data-price="${p.price_from_rub}" data-area="${p.area_m2}">
     <div class="card__stage">
       ${p.built ? '<span class="card__badge card__badge--built">Построен</span>' : `<span class="card__badge">${p.word}</span>`}
       ${picHtml(p.bg, `${p.word} ${p.short}`, { thumb: true })}
@@ -829,14 +835,14 @@ $('[data-pairs]').innerHTML = BUILT_PAIRS.map((p, i) => {
       <span class="pair__area">${p.area_m2}${NB}м²</span>
       <span class="pair__specs">${specs(p)}${featStr}</span>
       <span class="pair__price">от ${rub(p.price_from_rub)}</span>
-      <a class="pair__link" href="#contact" data-slug="${p.slug}">Смотреть проект →</a>
+      <a class="pair__link" href="/proekty/${p.slug}/" data-slug="${p.slug}">Смотреть проект →</a>
     </div>
     <div class="pair__photos">
-      <a href="#contact" data-slug="${p.slug}" aria-label="Проект ${p.code}">
+      <a href="/proekty/${p.slug}/" data-slug="${p.slug}" aria-label="Проект ${p.code}">
         ${picHtml(p.bg, `Проект ${p.code}`, { thumb: true })}
         <span class="pair__tag">Проект</span>
       </a>
-      <a href="#contact" data-slug="${p.slug}" data-view="built" aria-label="Построенный дом ${p.code}, ${p.built.place}">
+      <a href="/proekty/${p.slug}/" data-slug="${p.slug}" data-view="built" aria-label="Построенный дом ${p.code}, ${p.built.place}">
         ${picHtml(p.builtPhoto, `Построенный дом ${p.code}, ${p.built.place}`, { thumb: true })}
         <span class="pair__tag pair__tag--built">Построено · ${p.built.place}</span>
       </a>
@@ -898,11 +904,12 @@ $('[data-packs]').innerHTML = ['outer', 'turnkey', 'warm'].map((id) => packages.
           <summary>${escHtml(it.q.trim())}</summary>
           <p>${escHtml(it.a.trim()).replace(/\n/g, '<br />')}</p>
         </details>`).join('')
-      const ldEl = $('script[type="application/ld+json"]')
-      if (ldEl) {
+      $$('script[type="application/ld+json"]').forEach((ldEl) => {
         try {
           const ld = JSON.parse(ldEl.textContent)
-          const faqNode = Array.isArray(ld['@graph']) ? ld['@graph'].find((n) => n['@type'] === 'FAQPage') : null
+          const faqNode = ld['@type'] === 'FAQPage'
+            ? ld
+            : (Array.isArray(ld['@graph']) ? ld['@graph'].find((n) => n['@type'] === 'FAQPage') : null)
           if (faqNode) {
             faqNode.mainEntity = faqItems.map((it) => ({
               '@type': 'Question',
@@ -912,7 +919,7 @@ $('[data-packs]').innerHTML = ['outer', 'turnkey', 'warm'].map((id) => packages.
             ldEl.textContent = JSON.stringify(ld)
           }
         } catch (e) {}
-      }
+      })
     }
   }
 }

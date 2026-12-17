@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5180 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --port 5180"
+    "preview": "vite preview --port 5180",
+    "seo:check": "node scripts/seo-check.mjs",
+    "check": "pnpm build && pnpm seo:check"
   },
   "dependencies": {
     "gsap": "3.12.5",

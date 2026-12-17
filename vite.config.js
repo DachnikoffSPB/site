@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { generateSeoDist } from './src/seo/prerender.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const STORE_PATH = path.resolve(__dirname, 'src/data/store.json')
@@ -138,14 +139,24 @@ function dachnikoffApiPlugin() {
   }
 }
 
+function seoPrerenderPlugin() {
+  return {
+    name: 'dachnikoff-seo-prerender',
+    closeBundle() {
+      generateSeoDist(path.resolve(__dirname, 'dist'), STORE_PATH)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [dachnikoffApiPlugin()],
+  plugins: [dachnikoffApiPlugin(), seoPrerenderPlugin()],
   build: {
     target: 'esnext',
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
         admin: path.resolve(__dirname, 'admin/index.html'),
+        page: path.resolve(__dirname, '_page-entry.html'),
       },
     },
   },
