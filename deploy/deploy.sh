@@ -30,7 +30,8 @@ if ! ssh "$HOST" "[ -f $REMOTE/data/store.json ]"; then
   scp -q src/data/store.json "$HOST:$REMOTE/data/store.json"
 fi
 # новая папка рядом и быстрая подмена — сайт не остаётся пустым во время распаковки
-ssh "$HOST" "cd $REMOTE && mkdir -p dist.new && tar -xzf dist.tar.gz -C dist.new && rm dist.tar.gz && \
+ssh "$HOST" "cd $REMOTE && chmod 644 docker-compose.yml nginx.conf api-server.mjs && \
+  mkdir -p dist.new && tar -xzf dist.tar.gz -C dist.new && rm dist.tar.gz && chmod -R a+rX dist.new && \
   if [ -d dist ]; then mv dist dist.old; fi && mv dist.new dist && rm -rf dist.old"
 rm -f deploy/dist.tar.gz
 
