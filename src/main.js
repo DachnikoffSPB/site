@@ -119,20 +119,34 @@ burger.addEventListener('click', () => {
 })
 
 /* ---------- Первый экран (динамически из store.json) ---------- */
+const defaultHeroPosById = Object.fromEntries((defaultStore.extra_hero || []).map((h) => [h.id, h]))
+const defaultHeroPosBySlug = Object.fromEntries((defaultStore.projects || []).map((p) => [p.slug, p]))
 const heroProjectSlides = items
   .filter((p) => p.show_in_hero)
   .sort((a, b) => (a.hero_order || 99) - (b.hero_order || 99))
-  .map((p) => ({
-    slug: p.slug,
-    img: imgPath(p.hero_photo || p.builtPhoto || p.bg),
-    title: p.hero_title || `${p.word} ${p.short}`,
-    meta: `${p.code} · ${p.area_m2}${NB}м² · от ${rub(p.price_from_rub)}`,
-    place: p.hero_tab || p.built?.place || p.short,
-    href: '#contact',
-    cta: 'Смотреть проект',
-  }))
+  .map((p) => {
+    const def = defaultHeroPosBySlug[p.slug]
+    return {
+      slug: p.slug,
+      img: imgPath(p.hero_photo || p.builtPhoto || p.bg),
+      pos: p.hero_pos || def?.hero_pos || '50% 50%',
+      posMobile: p.hero_pos_mobile || def?.hero_pos_mobile || p.hero_pos || def?.hero_pos || '50% 48%',
+      title: p.hero_title || `${p.word} ${p.short}`,
+      meta: `${p.code} · ${p.area_m2}${NB}м² · от ${rub(p.price_from_rub)}`,
+      place: p.hero_tab || p.built?.place || p.short,
+      href: '#contact',
+      cta: 'Смотреть проект',
+    }
+  })
 const HERO_SLIDES = [
-  ...(store.extra_hero || []),
+  ...(store.extra_hero || []).map((h) => {
+    const def = defaultHeroPosById[h.id]
+    return {
+      ...h,
+      pos: h.hero_pos || def?.hero_pos || '50% 50%',
+      posMobile: h.hero_pos_mobile || def?.hero_pos_mobile || h.hero_pos || def?.hero_pos || '50% 48%',
+    }
+  }),
   ...heroProjectSlides,
 ]
 if (!HERO_SLIDES.length && items[0]) {
@@ -140,6 +154,8 @@ if (!HERO_SLIDES.length && items[0]) {
   HERO_SLIDES.push({
     slug: p.slug,
     img: p.builtPhoto || p.bg,
+    pos: '50% 50%',
+    posMobile: '50% 48%',
     title: `${p.word} ${p.short}`,
     meta: `${p.code} · ${p.area_m2}${NB}м² · от ${rub(p.price_from_rub)}`,
     place: p.short,
@@ -155,9 +171,10 @@ const heroCue = $('[data-hero-cue]')
 
 heroSlidesWrap.innerHTML = HERO_SLIDES.map((s, k) => {
   const tag = k === 0 ? 'h1' : 'p'
+  const posStyle = `--pos-d:${s.pos || '50% 50%'};--pos-m:${s.posMobile || s.pos || '50% 48%'}`
   return `
   <div class="sl${k === 0 ? ' is-init' : ''}" data-kb="0" aria-hidden="${k !== 0}" aria-roledescription="слайд" aria-label="${k + 1} из ${HERO_SLIDES.length}">
-    <div class="ph"><img ${k === 0 ? `src="${s.img}" fetchpriority="high"` : `src="${s.img}" loading="eager"`} alt="${s.title} — каркасный дом под ключ" decoding="async" /></div>
+    <div class="ph"><img ${k === 0 ? `src="${s.img}" fetchpriority="high"` : `src="${s.img}" loading="eager"`} alt="${s.title} — каркасный дом под ключ" style="${posStyle}" decoding="async" /></div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__fg">
       <${tag} class="hero__title">

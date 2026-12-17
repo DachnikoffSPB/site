@@ -503,6 +503,8 @@ form.addEventListener('submit', async (e) => {
     hero_title: form.hero_title.value.trim(),
     hero_tab: form.hero_tab.value.trim(),
     hero_photo: form.hero_photo.value.trim(),
+    ...(existing?.hero_pos ? { hero_pos: existing.hero_pos } : {}),
+    ...(existing?.hero_pos_mobile ? { hero_pos_mobile: existing.hero_pos_mobile } : {}),
     show_in_built: form.show_in_built.checked,
     built_house: builtHouse,
   }

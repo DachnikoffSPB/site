@@ -336,7 +336,9 @@
           "/img/photos/kd54-2.jpg",
           "/img/photos/kd54-interior.jpg"
         ]
-      }
+      },
+      "hero_pos": "50% 46%",
+      "hero_pos_mobile": "52% 46%"
     },
     {
       "id": 9,
@@ -497,7 +499,9 @@
           "/img/photos/kd81-barn-exterior.jpg",
           "/img/photos/barnhouse-showhouse-interior.jpg"
         ]
-      }
+      },
+      "hero_pos": "46% 48%",
+      "hero_pos_mobile": "43% 48%"
     },
     {
       "id": 13,
@@ -538,7 +542,9 @@
           "/img/photos/kd160-dubrovka-sunny.jpg",
           "/img/photos/kd160-dubrovka.jpg"
         ]
-      }
+      },
+      "hero_pos": "50% 50%",
+      "hero_pos_mobile": "52% 46%"
     },
     {
       "id": 14,
@@ -627,7 +633,9 @@
           "/img/photos/kd183-beloostrov-5.jpg",
           "/img/photos/kd183-beloostrov-6.jpg"
         ]
-      }
+      },
+      "hero_pos": "50% 48%",
+      "hero_pos_mobile": "48% 45%"
     },
     {
       "id": 16,
@@ -672,7 +680,9 @@
         "photos": [
           "/img/photos/kd172-luga.jpg"
         ]
-      }
+      },
+      "hero_pos": "50% 46%",
+      "hero_pos_mobile": "46% 44%"
     },
     {
       "id": 17,
@@ -758,7 +768,9 @@
       "meta": "Каркасный дом",
       "place": "КП Малиновка",
       "href": "#built",
-      "cta": "Все построенные дома"
+      "cta": "Все построенные дома",
+      "hero_pos": "50% 50%",
+      "hero_pos_mobile": "50% 48%"
     }
   ],
   "gallery_extra": [
