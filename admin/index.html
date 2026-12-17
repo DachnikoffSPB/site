@@ -47,6 +47,10 @@
           <span>Проекты</span>
           <span class="adm-pill" data-projects-badge>0</span>
         </button>
+        <button class="adm-tab" type="button" role="tab" data-tab="faq" aria-selected="false">
+          <span>Частые вопросы</span>
+          <span class="adm-pill" data-faq-badge>0</span>
+        </button>
       </nav>
       <div class="adm-side__foot">
         <a class="adm-site-link" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
@@ -93,6 +97,21 @@
           </div>
         </div>
         <div class="adm-projects" data-projects-list></div>
+      </section>
+
+      <!-- Вкладка: Частые вопросы (FAQ) -->
+      <section class="adm-sec" data-panel="faq" hidden>
+        <div class="adm-sec__head">
+          <div>
+            <h1>Частые вопросы</h1>
+            <p class="adm-sub">Вопросы и ответы в блоке «Частые вопросы» на главной. Первый пункт по умолчанию открыт.</p>
+          </div>
+          <div class="adm-actions">
+            <button class="adm-btn adm-btn--ghost" type="button" data-add-faq>+ Добавить вопрос</button>
+            <button class="adm-btn adm-btn--ink" type="button" data-save-faq>Сохранить вопросы</button>
+          </div>
+        </div>
+        <div class="adm-faq-list" data-faq-list></div>
       </section>
     </main>
   </div>

@@ -27,6 +27,7 @@ const picHtml = (url, alt, { thumb = false, lazy = true, attrs = '' } = {}) => {
   const imgTag = `<img src="${url}" alt="${alt}"${load} decoding="async"${attrs ? ' ' + attrs : ''} />`
   return wp ? `<picture><source type="image/webp" srcset="${wp}" />${imgTag}</picture>` : imgTag
 }
+const escHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const EASE = 'expo.out'
 
 /* ---------- Загрузка данных из /api/data (или встроенный store.json) ---------- */
@@ -893,6 +894,39 @@ $('[data-packs]').innerHTML = ['outer', 'turnkey', 'warm'].map((id) => packages.
     const idx = allGal.findIndex((x) => x.src === fig.dataset.galSrc)
     openLightbox(allGal, idx >= 0 ? idx : 0)
   }))
+}
+
+/* ---------- Частые вопросы (FAQ из store.json / админки) ---------- */
+{
+  const faqSec = $('#faq')
+  const faqWrap = $('[data-faq]')
+  const faqItems = (Array.isArray(store.faq) ? store.faq : (defaultStore.faq || []))
+    .filter((x) => x && (x.q || '').trim() && (x.a || '').trim())
+  if (faqSec && faqWrap) {
+    faqSec.hidden = !faqItems.length
+    if (faqItems.length) {
+      faqWrap.innerHTML = faqItems.map((it, i) => `
+        <details class="faq__item"${i === 0 ? ' open' : ''}>
+          <summary>${escHtml(it.q.trim())}</summary>
+          <p>${escHtml(it.a.trim()).replace(/\n/g, '<br />')}</p>
+        </details>`).join('')
+      const ldEl = $('script[type="application/ld+json"]')
+      if (ldEl) {
+        try {
+          const ld = JSON.parse(ldEl.textContent)
+          const faqNode = Array.isArray(ld['@graph']) ? ld['@graph'].find((n) => n['@type'] === 'FAQPage') : null
+          if (faqNode) {
+            faqNode.mainEntity = faqItems.map((it) => ({
+              '@type': 'Question',
+              name: it.q.trim(),
+              acceptedAnswer: { '@type': 'Answer', text: it.a.trim() },
+            }))
+            ldEl.textContent = JSON.stringify(ld)
+          }
+        } catch (e) {}
+      }
+    }
+  }
 }
 
 /* ---------- Галерея по скроллу (десктоп; на тач-экранах — нативный горизонтальный свайп) ---------- */

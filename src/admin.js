@@ -4,6 +4,8 @@ import defaultStore from './data/store.json'
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const rub = (n) => Number(n || 0).toLocaleString('ru-RU') + ' ₽'
+const escAttr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escText = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 function packRate(p, pk) {
   if (p?.custom_tariffs && Number(p.tariffs?.[pk.id]) > 0) return Number(p.tariffs[pk.id])
@@ -239,6 +241,113 @@ function renderProjects() {
 }
 
 $('[data-search]').addEventListener('input', renderProjects)
+
+/* ---------- Рендер и редактирование: Частые вопросы (FAQ) ---------- */
+function ensureFaqList() {
+  if (!Array.isArray(store.faq)) {
+    store.faq = structuredClone(defaultStore.faq || [])
+  }
+  return store.faq
+}
+
+function renderFaq() {
+  const list = ensureFaqList()
+  $('[data-faq-badge]').textContent = String(list.length)
+  const wrap = $('[data-faq-list]')
+  if (!list.length) {
+    wrap.innerHTML = '<div class="adm-empty">Вопросов пока нет. Нажмите «+ Добавить вопрос», чтобы добавить первый пункт FAQ (когда список пуст, блок на главной скрывается).</div>'
+    return
+  }
+  wrap.innerHTML = list.map((it, idx) => `
+    <article class="adm-faq-item" data-faq-idx="${idx}">
+      <div class="adm-faq-item__head">
+        <span class="adm-faq-item__num">${String(idx + 1).padStart(2, '0')}${idx === 0 ? ' · открыт по умолчанию' : ''}</span>
+        <div class="adm-faq-item__ctrl">
+          <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button" data-faq-up="${idx}"${idx === 0 ? ' disabled' : ''} title="Поднять выше">↑</button>
+          <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button" data-faq-dn="${idx}"${idx === list.length - 1 ? ' disabled' : ''} title="Опустить ниже">↓</button>
+          <button class="adm-btn adm-btn--danger adm-btn--sm" type="button" data-faq-del="${idx}">Удалить</button>
+        </div>
+      </div>
+      <label class="adm-fld">
+        <span>Вопрос</span>
+        <input type="text" data-faq-q="${idx}" value="${escAttr(it.q || '')}" placeholder="Например: Сколько стоит построить каркасный дом под ключ?" />
+      </label>
+      <label class="adm-fld">
+        <span>Ответ</span>
+        <textarea rows="3" data-faq-a="${idx}" placeholder="Подробный ответ для клиента…">${escText(it.a || '')}</textarea>
+      </label>
+    </article>`).join('')
+
+  $$('[data-faq-q]', wrap).forEach((inp) => {
+    inp.addEventListener('input', () => {
+      const i = Number(inp.dataset.faqQ)
+      if (store.faq[i]) store.faq[i].q = inp.value
+    })
+  })
+  $$('[data-faq-a]', wrap).forEach((ta) => {
+    ta.addEventListener('input', () => {
+      const i = Number(ta.dataset.faqA)
+      if (store.faq[i]) store.faq[i].a = ta.value
+    })
+  })
+  $$('[data-faq-up]', wrap).forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const i = Number(btn.dataset.faqUp)
+      moveItem(store.faq, i, i - 1)
+      renderFaq()
+      await saveStore('Порядок вопросов обновлён')
+    })
+  })
+  $$('[data-faq-dn]', wrap).forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const i = Number(btn.dataset.faqDn)
+      moveItem(store.faq, i, i + 1)
+      renderFaq()
+      await saveStore('Порядок вопросов обновлён')
+    })
+  })
+  $$('[data-faq-del]', wrap).forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const i = Number(btn.dataset.faqDel)
+      const q = (store.faq[i]?.q || '').trim()
+      if (q && !confirm(`Удалить вопрос «${q}»?`)) return
+      store.faq.splice(i, 1)
+      renderFaq()
+      await saveStore('Вопрос удалён')
+    })
+  })
+}
+
+$('[data-add-faq]').addEventListener('click', () => {
+  const list = ensureFaqList()
+  list.push({ id: 'faq_' + Date.now(), q: '', a: '' })
+  renderFaq()
+  const lastIdx = list.length - 1
+  const inp = $(`[data-faq-q="${lastIdx}"]`)
+  if (inp) {
+    inp.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    inp.focus()
+  }
+})
+
+$('[data-save-faq]').addEventListener('click', async () => {
+  const list = ensureFaqList()
+  const cleaned = list
+    .map((it, idx) => ({
+      id: it.id || `faq_${idx + 1}`,
+      q: String(it.q || '').trim(),
+      a: String(it.a || '').trim(),
+    }))
+    .filter((it) => it.q || it.a)
+  const incomplete = cleaned.find((it) => !it.q || !it.a)
+  if (incomplete) {
+    toast('Заполните и вопрос, и ответ во всех пунктах')
+    return
+  }
+  store.faq = cleaned
+  renderFaq()
+  await saveStore('Частые вопросы сохранены')
+})
 
 /* ---------- Модалка проекта ---------- */
 const modal = $('[data-proj-modal]')
@@ -534,6 +643,7 @@ async function enterAdmin() {
   renderLeads()
   renderPackages()
   renderProjects()
+  renderFaq()
 }
 
 authForm.addEventListener('submit', (e) => {
