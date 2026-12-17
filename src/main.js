@@ -12,15 +12,30 @@ gsap.registerPlugin(ScrollTrigger, Flip)
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const isDesktopFine = matchMedia('(hover: hover) and (pointer: fine)').matches
 const NB = ' '
 const rub = (n) => Number(n || 0).toLocaleString('ru-RU').replace(/\s/g, NB) + NB + '₽'
 const imgPath = (p) => (!p ? '' : p.startsWith('/') || p.startsWith('http') || p.startsWith('data:') ? p : p.replace(/^assets\//, '/img/'))
+const OPT_IMG_RE = /^\/img\/(photos|renders)\/([^/?#]+)\.(jpe?g|png)(\?.*)?$/i
+const webpOf = (url, thumb = false) => {
+  const m = OPT_IMG_RE.exec(url || '')
+  return m ? `/img/opt/${thumb ? 'thumbs/' : ''}${m[1]}/${m[2]}.webp` : null
+}
+const picHtml = (url, alt, { thumb = false, lazy = true, attrs = '' } = {}) => {
+  const wp = webpOf(url, thumb)
+  const load = lazy ? ' loading="lazy"' : ''
+  const imgTag = `<img src="${url}" alt="${alt}"${load} decoding="async"${attrs ? ' ' + attrs : ''} />`
+  return wp ? `<picture><source type="image/webp" srcset="${wp}" />${imgTag}</picture>` : imgTag
+}
 const EASE = 'expo.out'
 
 /* ---------- Загрузка данных из /api/data (или встроенный store.json) ---------- */
 async function loadStore() {
   try {
-    const r = await fetch('/api/data', { cache: 'no-store' })
+    const ctrl = new AbortController()
+    const t = setTimeout(() => ctrl.abort(), 1500)
+    const r = await fetch('/api/data', { cache: 'no-store', signal: ctrl.signal })
+    clearTimeout(t)
     if (r.ok) return await r.json()
   } catch (e) {}
   try {
@@ -71,13 +86,12 @@ if (projCountEl) {
 const pairsAllEl = $('[data-pairs-all]')
 if (pairsAllEl) pairsAllEl.textContent = `Все ${items.length} проектов →`
 
-/* ---------- Плавная прокрутка ---------- */
+/* ---------- Плавная прокрутка (только десктоп с мышью — на тач-экранах нативный скролл плавнее) ---------- */
 let lenis = null
-if (!reduce) {
-  lenis = new Lenis({ lerp: 0.08 })
+if (!reduce && isDesktopFine) {
+  lenis = new Lenis({ lerp: 0.12 })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis.raf(t * 1000))
-  gsap.ticker.lagSmoothing(0)
 }
 const hdr = $('[data-hdr]')
 const nav = $('[data-nav]')
@@ -172,9 +186,17 @@ const heroCue = $('[data-hero-cue]')
 heroSlidesWrap.innerHTML = HERO_SLIDES.map((s, k) => {
   const tag = k === 0 ? 'h1' : 'p'
   const posStyle = `--pos-d:${s.pos || '50% 50%'};--pos-m:${s.posMobile || s.pos || '50% 48%'}`
+  const wp = webpOf(s.img, false)
+  const mediaHtml = k === 0
+    ? (wp
+      ? `<picture><source type="image/webp" srcset="${wp}" /><img src="${s.img}" fetchpriority="high" alt="${s.title} — каркасный дом под ключ" style="${posStyle}" decoding="async" /></picture>`
+      : `<img src="${s.img}" fetchpriority="high" alt="${s.title} — каркасный дом под ключ" style="${posStyle}" decoding="async" />`)
+    : (wp
+      ? `<picture><source type="image/webp" data-srcset="${wp}" /><img data-src="${s.img}" alt="${s.title} — каркасный дом под ключ" style="${posStyle}" decoding="async" /></picture>`
+      : `<img data-src="${s.img}" alt="${s.title} — каркасный дом под ключ" style="${posStyle}" decoding="async" />`)
   return `
   <div class="sl${k === 0 ? ' is-init' : ''}" data-kb="0" aria-hidden="${k !== 0}" aria-roledescription="слайд" aria-label="${k + 1} из ${HERO_SLIDES.length}">
-    <div class="ph"><img ${k === 0 ? `src="${s.img}" fetchpriority="high"` : `src="${s.img}" loading="eager"`} alt="${s.title} — каркасный дом под ключ" style="${posStyle}" decoding="async" /></div>
+    <div class="ph">${mediaHtml}</div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__fg">
       <${tag} class="hero__title">
@@ -211,11 +233,25 @@ let heroLocked = false
 let heroLockT = null
 let heroQueued = null
 
-// Заранее декодируем все 6 фото Hero в фоне, чтобы при перелистывании не было микрофризов
-heroEls.forEach((sl) => {
-  const im = sl.querySelector('img')
-  if (im && im.decode) im.decode().catch(() => {})
-})
+// Подгружаем слайды Hero по требованию (только текущий и следующий — без 6 текстур в GPU на старте)
+function ensureHeroSlide(idx) {
+  const sl = heroEls[(idx + HERO_SLIDES.length) % HERO_SLIDES.length]
+  if (!sl || sl.dataset.loaded) return
+  sl.dataset.loaded = '1'
+  const srcEl = sl.querySelector('source[data-srcset]')
+  if (srcEl) {
+    srcEl.srcset = srcEl.dataset.srcset
+    srcEl.removeAttribute('data-srcset')
+  }
+  const im = sl.querySelector('img[data-src]')
+  if (im) {
+    im.src = im.dataset.src
+    im.removeAttribute('data-src')
+    if (im.decode) im.decode().catch(() => {})
+  }
+}
+if (heroEls[0]) heroEls[0].dataset.loaded = '1'
+if (HERO_SLIDES.length > 1) setTimeout(() => ensureHeroSlide(1), 1500)
 
 function syncHeroTabs() {
   heroTabEls.forEach((t, k) => {
@@ -238,6 +274,8 @@ function go(n, dir = 1) {
   }
   const next = (n + HERO_SLIDES.length) % HERO_SLIDES.length
   if (next === cur) return
+  ensureHeroSlide(next)
+  ensureHeroSlide(next + 1)
   const oldIdx = cur
   cur = next
   if (prevIdx >= 0 && prevIdx !== oldIdx && prevIdx !== next) {
@@ -355,13 +393,20 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     clearHeroCursor()
   })
 }
+function syncHeroPlayState() {
+  const paused = !heroVisible || document.hidden
+  heroSec.classList.toggle('is-paused', paused)
+  if (paused) stopAuto()
+  else restartAuto()
+}
+document.addEventListener('visibilitychange', syncHeroPlayState)
 ScrollTrigger.create({
   trigger: '.hero', start: 'top top', end: 'bottom top',
-  onToggle: (s) => { heroVisible = s.isActive; heroVisible ? restartAuto() : stopAuto() },
+  onToggle: (s) => { heroVisible = s.isActive; syncHeroPlayState() },
 })
-if (!reduce) {
+if (!reduce && isDesktopFine) {
   gsap.to(heroSlidesWrap, {
-    y: () => heroSec.offsetHeight * 0.25, opacity: 0.45, ease: 'none',
+    y: () => heroSec.offsetHeight * 0.22, opacity: 0.45, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
   })
   if (heroCue) {
@@ -388,7 +433,7 @@ grid.innerHTML = [...items].sort((a, b) => a.sort_order - b.sort_order).map((p) 
   <a class="card" href="#contact" data-slug="${p.slug}" data-order="${p.sort_order}" data-price="${p.price_from_rub}" data-area="${p.area_m2}">
     <div class="card__stage">
       ${p.built ? '<span class="card__badge card__badge--built">Построен</span>' : `<span class="card__badge">${p.word}</span>`}
-      <img src="${p.bg}" alt="${p.word} ${p.short}" loading="lazy" />
+      ${picHtml(p.bg, `${p.word} ${p.short}`, { thumb: true })}
     </div>
     <div class="card__body">
       <div><h3 class="card__code">${p.short}</h3><span class="card__specs">${p.area_m2}${NB}м² · ${specs(p)}</span></div>
@@ -572,13 +617,13 @@ function openDrawer(slug, view = null) {
     const img = $('[data-dp-img]'), cap = $('[data-dp-cap]'), thumbs = $('[data-dp-thumbs]')
     const show = (k) => {
       activeMediaIdx = k
-      img.src = media[k].src
+      img.src = webpOf(media[k].src, false) || media[k].src
       img.alt = `${p.word} ${p.short}: ${media[k].cap.toLowerCase()}`
       cap.textContent = media[k].cap
       $$('button', thumbs).forEach((t, n) => t.setAttribute('aria-pressed', String(n === k)))
     }
     thumbs.innerHTML = media.length > 1
-      ? media.map((m, k) => `<button type="button" aria-label="${m.cap}, фото ${k + 1}"><img src="${m.src}" alt="" loading="lazy" /></button>`).join('')
+      ? media.map((m, k) => `<button type="button" aria-label="${m.cap}, фото ${k + 1}">${picHtml(m.src, '', { thumb: true })}</button>`).join('')
       : ''
     $$('button', thumbs).forEach((t, k) => t.addEventListener('click', () => show(k)))
     const firstBuiltIdx = p.photos.length < media.length ? p.photos.length : 0
@@ -590,7 +635,7 @@ function openDrawer(slug, view = null) {
       if (p.plans?.length) {
         plansEl.innerHTML = p.plans.map((pl, idx) => `
           <button type="button" class="dp__plan-card" data-plan-idx="${idx}">
-            <span class="dp__plan-img"><img src="${pl.src}" alt="${p.code} — ${pl.label}" loading="lazy" /></span>
+            <span class="dp__plan-img"><img src="${pl.src}" alt="${p.code} — ${pl.label}" loading="lazy" decoding="async" /></span>
             <span class="dp__plan-foot"><b>${pl.label}</b><span>Увеличить ↗</span></span>
           </button>`).join('')
         const planLbList = p.plans.map((pl) => ({ src: pl.src, cap: `${p.code} · ${pl.label}` }))
@@ -707,7 +752,7 @@ function renderLb(k) {
   lbIdx = (k + lbList.length) % lbList.length
   const item = lbList[lbIdx]
   lbScale = 1; lbX = 0; lbY = 0
-  lbImg.src = item.src
+  lbImg.src = webpOf(item.src, false) || item.src
   lbImg.alt = item.cap || ''
   if (lbCap) lbCap.textContent = item.cap || ''
   if (lbCount) lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`
@@ -808,11 +853,11 @@ $('[data-pairs]').innerHTML = BUILT_PAIRS.map((p, i) => {
     </div>
     <div class="pair__photos">
       <a href="#contact" data-slug="${p.slug}" aria-label="Проект ${p.code}">
-        <img src="${p.bg}" alt="Проект ${p.code}" loading="lazy" />
+        ${picHtml(p.bg, `Проект ${p.code}`, { thumb: true })}
         <span class="pair__tag">Проект</span>
       </a>
       <a href="#contact" data-slug="${p.slug}" data-view="built" aria-label="Построенный дом ${p.code}, ${p.built.place}">
-        <img src="${p.builtPhoto}" alt="Построенный дом ${p.code}, ${p.built.place}" loading="lazy" />
+        ${picHtml(p.builtPhoto, `Построенный дом ${p.code}, ${p.built.place}`, { thumb: true })}
         <span class="pair__tag pair__tag--built">Построено · ${p.built.place}</span>
       </a>
     </div>
@@ -849,7 +894,7 @@ $('[data-packs]').innerHTML = ['outer', 'turnkey', 'warm'].map((id) => packages.
       || groups.find((gr) => gr.length)
     row.push(pick.shift())
   }
-  const rowHtml = (arr) => [...arr, ...arr].map((ph) => `<figure data-gal-src="${ph.src}" data-gal-cap="${ph.alt}"><img src="${ph.src}" alt="${ph.alt}" loading="lazy" decoding="async" width="1280" height="960" /><figcaption>${ph.cap}</figcaption></figure>`).join('')
+  const rowHtml = (arr) => arr.map((ph) => `<figure data-gal-src="${ph.src}" data-gal-cap="${ph.alt}">${picHtml(ph.src, ph.alt, { thumb: true, attrs: 'width="680" height="510"' })}<figcaption>${ph.cap}</figcaption></figure>`).join('')
   $('[data-row="1"]').innerHTML = rowHtml(rows[0])
   $('[data-row="2"]').innerHTML = rowHtml(rows[1])
   const allGal = [...rows[0], ...rows[1]].map((ph) => ({ src: ph.src, cap: ph.alt }))
@@ -904,15 +949,21 @@ $$('[data-count]').forEach((el) => {
 })
 {
   const m = $('[data-scrub]')
-  m.innerHTML = m.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')
-  if (!reduce) gsap.to($$('.w', m), { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: m, start: 'top 85%', end: 'bottom 50%', scrub: true } })
+  if (isDesktopFine && !reduce) {
+    m.innerHTML = m.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')
+    gsap.to($$('.w', m), { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: m, start: 'top 85%', end: 'bottom 50%', scrub: true } })
+  } else if (!reduce) {
+    gsap.from(m, { opacity: 0.25, y: 20, duration: 0.7, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: m, start: 'top 88%', once: true } })
+  }
 }
 
-/* ---------- Галерея по скроллу ---------- */
+/* ---------- Галерея по скроллу (десктоп; на тач-экранах — нативный горизонтальный свайп) ---------- */
+if (!reduce && isDesktopFine) {
+  gsap.fromTo('[data-row="1"]', { xPercent: 0 }, { xPercent: -18, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } })
+  gsap.fromTo('[data-row="2"]', { xPercent: -18 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } })
+}
 if (!reduce) {
-  gsap.fromTo('[data-row="1"]', { xPercent: 0 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } })
-  gsap.fromTo('[data-row="2"]', { xPercent: -22 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top bottom', end: 'bottom top', scrub: true } })
-  gsap.from('.cta__house', { x: 120, opacity: 0, duration: 1.4, ease: EASE, scrollTrigger: { trigger: '.cta', start: 'top 70%', once: true } })
+  gsap.from('.cta__house', { x: 120, opacity: 0, duration: 1.2, ease: EASE, scrollTrigger: { trigger: '.cta', start: 'top 75%', once: true } })
 }
 
 /* ---------- Активный пункт меню (после закреплённых секций) ---------- */
@@ -985,10 +1036,10 @@ if (document.documentElement.classList.contains('intro-seen') || reduce) heroInt
 else {
   lenis?.stop()
   const tl = gsap.timeline({ onComplete: () => { try { sessionStorage.setItem('dff3_intro', '1') } catch (e) {} $('.loader').remove(); lenis?.start() } })
-  tl.to('.loader__mark', { opacity: 1, y: 0, duration: 0.9, ease: EASE })
-    .to('[data-loader-bar]', { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.1)
-    .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'power4.inOut' }, '+=0.1')
-    .add(heroIntro(), '-=0.6')
+  tl.to('.loader__mark', { opacity: 1, y: 0, duration: 0.5, ease: EASE })
+    .to('[data-loader-bar]', { scaleX: 1, duration: 0.75, ease: 'power2.inOut' }, 0.05)
+    .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 0.65, ease: 'power4.inOut' }, '+=0.05')
+    .add(heroIntro(), '-=0.4')
 }
 
 addEventListener('load', () => {

@@ -22,6 +22,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 body { margin: 0; background: var(--mist); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
+picture { display: contents; }
 a { color: inherit; text-decoration: none; }
 button, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; }
@@ -105,14 +106,15 @@ html.project-open .hdr .btn--ink .btn__ic { background: var(--frame); color: var
 
 /* 1. Первый экран — адаптивная карусель построенных домов */
 .hero { position: relative; height: clamp(540px, min(100svh, 68vw), 900px); overflow: hidden; background: #1F2620; color: #F3F0E9; --mx: 0; --my: 0; --amp: 18px; --edge: max(var(--pad), calc((100vw - 1280px) / 2)); touch-action: pan-y; user-select: none; }
-.hero__scroll { position: absolute; inset: 0; will-change: transform, opacity; }
-.sl { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); z-index: 1; will-change: clip-path; }
-.sl.prev { clip-path: inset(0 0 0 0); z-index: 2; }
-.sl.on { clip-path: inset(0 0 0 0); z-index: 3; animation: hero-curtain-fwd .85s var(--ease-curtain) both; }
-.sl.on[data-dir="back"] { animation-name: hero-curtain-back; }
-.sl.is-init { clip-path: inset(0 0 0 0); z-index: 3; }
-@keyframes hero-curtain-fwd { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes hero-curtain-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.hero__scroll { position: absolute; inset: 0; }
+.sl { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; z-index: 1; }
+.sl.prev { opacity: 1; visibility: visible; z-index: 2; }
+.sl.on { opacity: 1; visibility: visible; pointer-events: auto; z-index: 3; animation: hero-slide-fwd .72s var(--ease-curtain) both; }
+.sl.on[data-dir="back"] { animation-name: hero-slide-back; }
+.sl.is-init { opacity: 1; visibility: visible; pointer-events: auto; z-index: 3; }
+@keyframes hero-slide-fwd { from { opacity: 0; transform: translate3d(4%, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes hero-slide-back { from { opacity: 0; transform: translate3d(-4%, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.hero.is-paused .ph img, .hero.is-paused .fill { animation-play-state: paused; }
 .ph { position: absolute; inset: 0; background: #1F2620; transform: translate3d(calc(var(--mx) * var(--amp) * -1), calc(var(--my) * var(--amp) * -0.6), 0); transition: transform .9s cubic-bezier(.22,1,.36,1); }
 @media (hover: hover) and (pointer: fine) {
   .ph { inset: -16px; }
@@ -212,7 +214,7 @@ html.project-open .hdr .btn--ink .btn__ic { background: var(--frame); color: var
 .sort:focus-within .sort__ui { outline: 2px solid var(--focus); outline-offset: 3px; }
 .sort select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 500 14px/1 var(--sans); }
 .cat__grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.card { min-width: 0; position: relative; background: var(--frame); border-radius: var(--r-lg); padding: 10px 10px 22px; display: flex; flex-direction: column; gap: 18px; transition: box-shadow .5s; }
+.card { min-width: 0; position: relative; background: var(--frame); border-radius: var(--r-lg); padding: 10px 10px 22px; display: flex; flex-direction: column; gap: 18px; transition: box-shadow .5s; contain: layout style; }
 .card:hover { box-shadow: var(--shadow-card); }
 .card.is-hidden { display: none; }
 .card__stage { position: relative; aspect-ratio: 16 / 11; border-radius: 24px; background: var(--chip); overflow: hidden; }
@@ -292,13 +294,18 @@ html.project-open .hdr .btn--ink .btn__ic { background: var(--frame); color: var
 }
 
 /* 7. Галерея */
-.gal { padding-left: 0; padding-right: 0; overflow: hidden; }
+.gal { padding-left: 0; padding-right: 0; overflow: hidden; contain: layout style; }
 .gal__head { padding: 0 var(--pad); margin-bottom: 48px; }
-.gal__row { display: flex; gap: 8px; width: max-content; margin-bottom: 8px; will-change: transform; }
-.gal__row figure { margin: 0; position: relative; width: clamp(260px, 26vw, 420px); aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--chip); cursor: zoom-in; }
+.gal__row { display: flex; gap: 8px; width: max-content; margin-bottom: 8px; }
+.gal__row figure { margin: 0; position: relative; width: clamp(260px, 26vw, 420px); aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--chip); cursor: zoom-in; flex: none; }
 .gal__row img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
 .gal__row figure:hover img { transform: scale(1.05); }
 .gal__row figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,.88); font: 500 13px/1 var(--sans); }
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .gal__row { width: auto; overflow-x: auto; padding: 0 var(--pad); scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .gal__row::-webkit-scrollbar { display: none; }
+  .gal__row figure { scroll-snap-align: start; }
+}
 
 /* 8. Частые вопросы (FAQ) */
 .faq__head { max-width: 900px; margin-bottom: 40px; }
